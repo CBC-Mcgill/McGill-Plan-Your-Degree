@@ -140,17 +140,18 @@
     "terms": [
       "Winter 2027"
     ],
-    "description": "Gene expression from the start of transcription to the synthesis of proteins, their modifications and degradation. Topics covered: purine and pyrimidine metabolism; transcription and its regulation; mRNA processing; translation; targeting of proteins to specific cellular sites; protein glycosylation; protein phosphorylation; protein turn-over; programmed cell death (apoptosis).",
+    "description": "Gene expression from the start of transcription to the synthesis of proteins, their modifications and degradation. Topics covered: transcription and its regulation; mRNA processing, translation and their regulation; protein post-translational modifications, trafficking, and turn-over; programmed cell death (apoptosis).",
     "prerequisites": {
-      "text": "BIOC 311, BIOL 200, BIOL 201 or BIOC 212",
+      "text": "ANAT 212 or BIOC 212 (or BIOL201) and BIOL 200 and BIOC 311",
       "tree": {
-        "and": [
-          "BIOC 311",
-          "BIOL 200",
+        "or": [
+          "ANAT 212",
           {
-            "or": [
+            "and": [
+              "BIOC 212",
               "BIOL 201",
-              "BIOC 212"
+              "BIOL 200",
+              "BIOC 311"
             ]
           }
         ]
@@ -198,7 +199,8 @@
     "offeredBy": "Biochemistry",
     "faculty": "Faculty of Science",
     "terms": [
-      "Fall 2026"
+      "Fall 2026",
+      "Winter 2027"
     ],
     "description": "Independent research project with a final written report.",
     "prerequisites": {
@@ -386,25 +388,6 @@
       "Fall",
       "Students must obtain consent of a prospective research director and the course coordinator in order to register"
     ]
-  },
-  {
-    "code": "BIOC 470",
-    "subject": "BIOC",
-    "number": "470",
-    "title": "Lipids and Lipoproteins in Disease",
-    "credits": 3,
-    "offeredBy": "Biochemistry",
-    "faculty": "Faculty of Science",
-    "terms": [],
-    "description": "Structure, function and metabolism of lipids and lipoproteins as they relate to lipid storage diseases, obesity, insulin resistance, diabetes, heart disease, Alzheimers disease and other neurological diseases. Transcriptional and post-translational mechanisms governing the synthesis and degradation of important enzymes, lipids, and lipid transport molecules; role of lipid mediators in signaling pathways and protein modification; assembly and dynamics of lipoproteins and biological membranes; genetic disruptions of lipid regulatory proteins such as cell surface receptors leading to human disease.",
-    "prerequisites": {
-      "text": "BIOC 311 or equivalent.",
-      "tree": "BIOC 311",
-      "unparsed": true
-    },
-    "corequisites": null,
-    "restrictions": null,
-    "notes": []
   },
   {
     "code": "BIOC 491",
@@ -672,32 +655,6 @@
     "notes": []
   },
   {
-    "code": "BIOC 670",
-    "subject": "BIOC",
-    "number": "670",
-    "title": "Biochemistry of Lipoproteins",
-    "credits": 3,
-    "offeredBy": "Biochemistry",
-    "faculty": "Graduate Studies",
-    "terms": [
-      "Winter 2027"
-    ],
-    "description": "Structure, function and metabolism of lipids and lipoproteins as they relate to lipid storage diseases, obesity, diabetes and heart disease.",
-    "prerequisites": {
-      "text": "BIOC 311 or permission of instructor",
-      "tree": "BIOC 311",
-      "unparsed": true
-    },
-    "corequisites": null,
-    "restrictions": {
-      "text": "Open to graduate students only with permission of instructor.",
-      "excludes": []
-    },
-    "notes": [
-      "Winter"
-    ]
-  },
-  {
     "code": "BIOC 694",
     "subject": "BIOC",
     "number": "694",
@@ -771,9 +728,7 @@
       {
         "code": "BIOC 696N1",
         "credits": 1.5,
-        "terms": [
-          "Winter 2027"
-        ]
+        "terms": []
       },
       {
         "code": "BIOC 696N2",

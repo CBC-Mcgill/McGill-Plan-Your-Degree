@@ -527,7 +527,7 @@
     "code": "PHYS 251",
     "subject": "PHYS",
     "number": "251",
-    "title": "Honours Classical Mechanics 1",
+    "title": "Classical Mechanics1",
     "credits": 3,
     "offeredBy": "Physics",
     "faculty": "Faculty of Science",
@@ -1432,7 +1432,7 @@
     "code": "PHYS 457",
     "subject": "PHYS",
     "number": "457",
-    "title": "Honours Quantum Physics 2",
+    "title": "Quantum Physics 2",
     "credits": 3,
     "offeredBy": "Physics",
     "faculty": "Faculty of Science",
@@ -2321,7 +2321,9 @@
     "credits": 3,
     "offeredBy": "Physics",
     "faculty": "Graduate Studies",
-    "terms": [],
+    "terms": [
+      "Winter 2027"
+    ],
     "description": "Specialized discussion of some current problems in solid state physics.",
     "prerequisites": null,
     "corequisites": null,

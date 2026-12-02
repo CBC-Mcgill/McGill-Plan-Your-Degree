@@ -1,0 +1,208 @@
+[
+  {
+    "code": "PTPQ 600",
+    "subject": "PTPQ",
+    "number": "600",
+    "title": "Quebec Healthcare Legislation",
+    "credits": 3,
+    "offeredBy": "Phys and Occ Therapy",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "Delivery of healthcare services at local and global Canadian levels for physical therapists. Physical therapy professional obligations, professional laws, rules and regulations, Canadian entry-level practice standards, and interprofessional collaboration framework (CIHC).Introduction to the history of the Québec healthcare system, the professional code of ethics, the essential physical therapy domains, roles, and competencies, as well as the importance of charting legislation. Review of the concepts of culture, justice, inclusion, diversity, and equity in healthcare.",
+    "prerequisites": null,
+    "corequisites": null,
+    "restrictions": {
+      "text": "Open to students registered in the Graduate Diploma in Physical Therapy Professional Qualification program.",
+      "excludes": []
+    },
+    "notes": []
+  },
+  {
+    "code": "PTPQ 610",
+    "subject": "PTPQ",
+    "number": "610",
+    "title": "Physical Therapy Evidence-Based Practice",
+    "credits": 3,
+    "offeredBy": "Phys and Occ Therapy",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "Concepts and terminology related to the evidence-based healthcare process, key research design (experimental, observational, and systematic review) seen in health and rehabilitation research, and implementation of evidence-based principles into physical therapy clinical practice.",
+    "prerequisites": null,
+    "corequisites": null,
+    "restrictions": {
+      "text": "Open to students registered in the Graduate Diploma in Physical Therapy Professional Qualification program.",
+      "excludes": []
+    },
+    "notes": []
+  },
+  {
+    "code": "PTPQ 615",
+    "subject": "PTPQ",
+    "number": "615",
+    "title": "Physical Therapy Professional Communication",
+    "credits": 2,
+    "offeredBy": "Phys and Occ Therapy",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "Professional communication for Physical Therapists (PTs)and Physiotherapy Technologists highlighting the principles of verbal, non-verbal and written communication skills, and the practice of interviewing techniques in the healthcare context. Microteaching educational sessions and giving and receiving feedback. Foundational knowledge related to interprofessional collaboration and physiotherapy business development strategies will be addressed, including environmental and market analysis, product and services, management and staffing, public relations, and marketing strategies, legislation for small business and comprehensive financial statements.",
+    "prerequisites": {
+      "text": "PTPQ 600",
+      "tree": "PTPQ 600",
+      "unparsed": false
+    },
+    "corequisites": null,
+    "restrictions": {
+      "text": "Open to students registered in the Graduate Diploma in Physical Therapy Professional Qualification program.",
+      "excludes": []
+    },
+    "notes": []
+  },
+  {
+    "code": "PTPQ 625",
+    "subject": "PTPQ",
+    "number": "625",
+    "title": "Clinically Oriented Anatomy",
+    "credits": 2,
+    "offeredBy": "Phys and Occ Therapy",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "Theoretical and practical knowledge of human gross anatomy of the musculoskeletal system as it relates to the practice of physical therapy. Focus on the structural and functional relationships of these systems and their structures and on the common pathologies that impact upon the functioning of the individual seen in physical therapy practice.",
+    "prerequisites": null,
+    "corequisites": null,
+    "restrictions": {
+      "text": "Open to students registered in the Graduate Diploma in Physical Therapy Professional Qualification program.",
+      "excludes": []
+    },
+    "notes": []
+  },
+  {
+    "code": "PTPQ 630",
+    "subject": "PTPQ",
+    "number": "630",
+    "title": "Quebec Physical Therapy Practice 1",
+    "credits": 2,
+    "offeredBy": "Phys and Occ Therapy",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "Introduction to the preparatory activities, principles and knowledge as well as the key competencies and milestones related to the seven entry-to-practice domains required for attaining entry-to-practice level. Appreciation of the profession within the Quebec healthcare sector work environment reinforcing the link between the classroom theory and clinical practical requirements.",
+    "prerequisites": null,
+    "corequisites": null,
+    "restrictions": {
+      "text": "Open to students registered in the Graduate Diploma in Physical Therapy Professional Qualification program.",
+      "excludes": []
+    },
+    "notes": []
+  },
+  {
+    "code": "PTPQ 635",
+    "subject": "PTPQ",
+    "number": "635",
+    "title": "Quebec Physical Therapy Practice 2",
+    "credits": 1,
+    "offeredBy": "Phys and Occ Therapy",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "Pursuing the integration and application of the preparatory activities, principles and knowledge as well as the key competencies and milestones related to the seven domains required for attaining entry-to-practice. Covers principles for moving persons safely and proper body mechanics for physiotherapists in the clinical setting.",
+    "prerequisites": {
+      "text": "PTPQ 630",
+      "tree": "PTPQ 630",
+      "unparsed": false
+    },
+    "corequisites": null,
+    "restrictions": {
+      "text": "Open only to students registered in the Graduate Diploma in Physical Therapy Professional Qualification program.",
+      "excludes": []
+    },
+    "notes": []
+  },
+  {
+    "code": "PTPQ 640",
+    "subject": "PTPQ",
+    "number": "640",
+    "title": "Clinical Integration 1",
+    "credits": 7,
+    "offeredBy": "Phys and Occ Therapy",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "An 8-week, full-time practicum in a clinical setting that focuses on practicing skills in assessment, re-evaluation, and treatment of patients with musculoskeletal, cardiovascular, neurological disorders, and complex health conditions across the lifespan and in various McGill-affiliated practice settings.",
+    "prerequisites": {
+      "text": "PTPQ 610, PTPQ 615, PTPQ 625, PTPQ 630, PTPQ635, PHTH 560, PHTH 561",
+      "tree": {
+        "and": [
+          "PTPQ 610",
+          "PTPQ 615",
+          "PTPQ 625",
+          "PTPQ 630",
+          "PTPQ 635",
+          "PHTH 560",
+          "PHTH 561"
+        ]
+      },
+      "unparsed": false
+    },
+    "corequisites": null,
+    "restrictions": {
+      "text": "Open only to students registered in the Graduate Diploma in Physical Therapy Professional Qualification program.",
+      "excludes": []
+    },
+    "notes": []
+  },
+  {
+    "code": "PTPQ 645",
+    "subject": "PTPQ",
+    "number": "645",
+    "title": "Clinical Integration 2",
+    "credits": 7,
+    "offeredBy": "Phys and Occ Therapy",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "Advanced clinical integration, which enables the practice of skills in assessment, re-evaluation, and treatment of patients with complex musculoskeletal, cardiovascular, neurological disorders, and complex health conditions across the lifespan and in various McGill-affiliated practice settings.",
+    "prerequisites": {
+      "text": "PTPQ 640, PHTH 564, IPEA 500, IPEA 501, IPEA 502,IPEA 503",
+      "tree": {
+        "and": [
+          "PTPQ 640",
+          "PHTH 564",
+          "IPEA 500",
+          "IPEA 501",
+          "IPEA 502",
+          "IPEA 503"
+        ]
+      },
+      "unparsed": false
+    },
+    "corequisites": null,
+    "restrictions": {
+      "text": "Open only to students registered in the Graduate Diploma in Physical Therapy Professional Qualification program.",
+      "excludes": []
+    },
+    "notes": []
+  },
+  {
+    "code": "PTPQ 650",
+    "subject": "PTPQ",
+    "number": "650",
+    "title": "Aging and Cardiac Rehabilitation",
+    "credits": 2,
+    "offeredBy": "Phys and Occ Therapy",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "A comprehensive overview of cardiac rehabilitation with geriatric insights, focusing on the inpatient and outpatient settings and the multidisciplinary approach necessary for effective rehabilitation following acute cardiac events, open-heart surgeries, peripheral vascular disease, and cardiovascular comorbidities. Examination of the prevention and management of cardiovascular disease and cardiovascular risks from clinical, health services, and global perspectives. Exploration of evidence-based practices, including exercise prescription, nutritional guidance, and psychosocial support, with an emphasis on research and practical application. Special emphasis is placed on the unique challenges and considerations in the rehabilitation of elderly patients and sex-specific approaches.",
+    "prerequisites": {
+      "text": "PHTH 554, PHTH 564 or equivalent",
+      "tree": {
+        "and": [
+          "PHTH 554",
+          "PHTH 564"
+        ]
+      },
+      "unparsed": true
+    },
+    "corequisites": null,
+    "restrictions": {
+      "text": "Open to students in the M.Sc.(Applied) in Physical Therapy; Non-Thesis and Graduate Diploma in Physical Therapy Professional Qualification programs.",
+      "excludes": []
+    },
+    "notes": []
+  }
+]

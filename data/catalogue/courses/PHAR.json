@@ -460,6 +460,32 @@
     "notes": []
   },
   {
+    "code": "PHAR 555",
+    "subject": "PHAR",
+    "number": "555",
+    "title": "Cancer Therapeutics",
+    "credits": 3,
+    "offeredBy": "Pharmacology and Therapeutics",
+    "faculty": "Faculty of Science",
+    "terms": [
+      "Winter 2027"
+    ],
+    "description": "Common types of cancer treatments currently available, including those that target tumour cells and those that target the stroma/immune system, as well as promising emerging therapeutic approaches. Focus on hallmarks of cancer and the therapeutic interventions currently available or in development to target it, with examples of success and failure.",
+    "prerequisites": {
+      "text": "PHAR 301, BIOC 311 or permission of the instructor.",
+      "tree": {
+        "and": [
+          "PHAR 301",
+          "BIOC 311"
+        ]
+      },
+      "unparsed": true
+    },
+    "corequisites": null,
+    "restrictions": null,
+    "notes": []
+  },
+  {
     "code": "PHAR 562",
     "subject": "PHAR",
     "number": "562",

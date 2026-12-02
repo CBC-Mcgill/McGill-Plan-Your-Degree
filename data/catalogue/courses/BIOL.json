@@ -420,7 +420,8 @@
     "offeredBy": "Biology",
     "faculty": "Faculty of Science",
     "terms": [
-      "Summer 2026"
+      "Summer 2026",
+      "Summer 2027"
     ],
     "description": "Field studies of ferns, fern allies, conifers and flowering plants; the use of keys for plant identification.",
     "prerequisites": {
@@ -1034,7 +1035,7 @@
     ],
     "description": "Emerging physical approaches and quantitative measurement techniques are providing new insights into longstanding biological questions. This course will present underlying physical theory, quantitative measurement techniques, and significant findings in molecular and cellular biophysics. Principles covered include Brownian motion, low Reynolds-number environments, forces relevant to cells and molecules, chemical potentials, and free energies. These principles are applied to enzymes as molecular machines, membranes, DNA, and RNA.",
     "prerequisites": {
-      "text": "BIOL 200 or BIOL 219; MATH 222; PHYS 230 and (PHYS 232 or PHYS 253), or permission of the instructor.",
+      "text": "BIOL 200 or BIOL 219; MATH 222; PHYS 251 and PHYS 253, or permission of the instructor.",
       "tree": {
         "and": [
           {
@@ -1044,13 +1045,8 @@
             ]
           },
           "MATH 222",
-          "PHYS 230",
-          {
-            "or": [
-              "PHYS 232",
-              "PHYS 253"
-            ]
-          }
+          "PHYS 251",
+          "PHYS 253"
         ]
       },
       "unparsed": true
@@ -1129,7 +1125,8 @@
     "offeredBy": "Biology",
     "faculty": "Faculty of Science",
     "terms": [
-      "Summer 2026"
+      "Summer 2026",
+      "Summer 2027"
     ],
     "description": "Methods of sampling natural populations. Testing hypotheses in nature.",
     "prerequisites": {
@@ -1217,7 +1214,8 @@
     "offeredBy": "Biology",
     "faculty": "Faculty of Science",
     "terms": [
-      "Summer 2026"
+      "Summer 2026",
+      "Summer 2027"
     ],
     "description": "Biology of marine mammals with special emphasis on seals and whales of the Bay of Fundy. Taught at the Huntsman Marine Science Centre, St. Andrews, N.B., for two weeks in August. The course combines lectures, laboratory exercises, field trips, and individual projects.",
     "prerequisites": {
@@ -2699,32 +2697,32 @@
     ],
     "description": "Fundamental principles of cellular control, with cell cycle control as a major theme. Biological and physical concepts are brought to bear on control in healthy cells..",
     "prerequisites": {
-      "text": "CHEM 115 or 120, MATH 133 and 141, PHYS 142; or equivalents. BIOL 201 or ANAT/BIOC 212. Recommended: COMP 202, PHYS 230 and BIOL/PHYS 319.",
+      "text": "CHEM 120, MATH 133 and MATH 141, PHYS 142; or equivalents. BIOL 219 or BIEN 219 or BIOL 201 or ANAT 212 or BIOC 212. Recommended: COMP 202 or COMP 204, PHYS 251 and BIOL 319 or PHYS 319.",
       "tree": {
         "and": [
+          "CHEM 120",
+          "MATH 133",
+          "MATH 141",
+          "PHYS 142",
           {
             "or": [
-              "CHEM 115",
-              {
-                "and": [
-                  "CHEM 120",
-                  "MATH 133",
-                  "MATH 141",
-                  "PHYS 142"
-                ]
-              }
-            ]
-          },
-          {
-            "or": [
+              "BIOL 219",
+              "BIEN 219",
               "BIOL 201",
+              "ANAT 212",
               "BIOC 212"
             ]
           },
-          "COMP 202",
           {
             "or": [
-              "PHYS 230",
+              "COMP 202",
+              {
+                "and": [
+                  "COMP 204",
+                  "PHYS 251",
+                  "BIOL 319"
+                ]
+              },
               "PHYS 319"
             ]
           }
