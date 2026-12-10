@@ -156,5 +156,18 @@ export function applyEdits(
     };
   }
 
+  // A list the student emptied asks for nothing, and the group's credits come from its other lists.
+  groups.forEach((group, i) => {
+    if (group.kind !== "complementary" || !group.edited) return;
+    groups[i] = {
+      ...group,
+      rules: group.rules.map((rule) => {
+        if (rule.courses?.length !== 0 || rule.match) return rule;
+        const { minCredits: _, minCourses: __, ...rest } = rule;
+        return rest;
+      }),
+    };
+  });
+
   return { program: { ...program, groups, credits }, stale };
 }

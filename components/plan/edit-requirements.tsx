@@ -35,6 +35,19 @@ import { useCatalogueProgram, useEditedProgram } from "@/lib/programs/client";
 import type { Program } from "@/lib/programs/types";
 
 const LIST_LIMIT = 12;
+
+/** The visible control named `label`, else the page heading, since each action removes its own row. */
+function focusControl(label: string) {
+  const target = [
+    ...document.querySelectorAll<HTMLElement>(
+      `[aria-label="${CSS.escape(label)}"]`,
+    ),
+  ].find((element) => element.offsetParent !== null);
+  (target ?? document.getElementById(HEADING_ID))?.focus();
+}
+const HEADING_ID = "edit-requirements-heading";
+const deleteLabel = (edit: ProgramEdit) =>
+  `Delete the ${edit.kind === "add" ? "addition" : "removal"} of ${edit.code}`;
 const bone = "rounded-md bg-tint motion-safe:animate-pulse";
 
 /** `/plan/edit`: the student changes the program's course lists to match the version they follow. */
@@ -122,6 +135,16 @@ function Editor({
 }) {
   const edits = useProfileStore((state) => state.edits);
   const setEdit = useProfileStore((state) => state.setEdit);
+  // The control to focus once the edit renders.
+  const focusNext = useRef<string | null>(null);
+  useEffect(() => {
+    if (focusNext.current === null) return;
+    focusControl(focusNext.current);
+    focusNext.current = null;
+  });
+  const focusLater = (label: string) => {
+    focusNext.current = label;
+  };
   const mine = edits.filter((edit) => edit.program === program.id);
   const removed = mine.filter(
     (edit) => edit.kind === "remove" && !stale.some((s) => sameEdit(s, edit)),
@@ -132,7 +155,9 @@ function Editor({
         edit.kind === "add" && edit.place === place && edit.code === code,
     );
   const course = (code: string) => catalogue.get(code) ?? stub(code);
-  const remove = (code: string) =>
+  const addLabel = (list: string) => `${COPY.addCourse} to ${list}`;
+  const remove = (code: string) => {
+    focusLater(`${COPY.undo} removing ${code}`);
     setEdit(
       {
         kind: "remove",
@@ -142,9 +167,10 @@ function Editor({
       },
       true,
     );
+  };
 
   /** A course of a list: Undo for one the student added, Remove for one the catalogue lists. */
-  const row = (place: string, code: string) => {
+  const row = (place: string, code: string, list: string) => {
     const mineToo = added(place, code);
     return (
       <CourseRow
@@ -156,7 +182,10 @@ function Editor({
             <Button
               variant="secondary"
               aria-label={`${COPY.undo} adding ${code}`}
-              onClick={() => setEdit(mineToo, false)}
+              onClick={() => {
+                focusLater(addLabel(list));
+                setEdit(mineToo, false);
+              }}
               className="max-lg:h-11"
             >
               {COPY.undo}
@@ -199,7 +228,9 @@ function Editor({
   return (
     <>
       <BackLink />
-      <h1>{COPY.editRequirements}</h1>
+      <h1 id={HEADING_ID} tabIndex={-1} className="rounded-md">
+        {COPY.editRequirements}
+      </h1>
       <p className="mt-3 max-w-[40rem] text-pretty text-fg-muted">
         Entered under an older version of {program.name}, or have a substitution
         your advisor approved? Remove and add courses here to match it, and your
@@ -219,7 +250,10 @@ function Editor({
                     <Button
                       variant="secondary"
                       aria-label={`${COPY.undo} removing ${edit.code}`}
-                      onClick={() => setEdit(edit, false)}
+                      onClick={() => {
+                        focusLater(`Remove ${edit.code}`);
+                        setEdit(edit, false);
+                      }}
                       className="max-lg:h-11"
                     >
                       {COPY.undo}
@@ -241,16 +275,20 @@ function Editor({
               are gone from {program.name}.
             </p>
             <ul className="mt-2">
-              {stale.map((edit) => (
+              {stale.map((edit, i) => (
                 <CourseRow
-                  key={`${edit.kind}-${edit.code}`}
+                  key={`${edit.kind}-${edit.code}-${edit.kind === "add" ? edit.place : ""}`}
                   course={course(edit.code)}
                   note={edit.kind === "add" ? "Added" : "Removed"}
                   action={
                     <Button
                       variant="secondary"
-                      aria-label={`Delete the edit to ${edit.code}`}
-                      onClick={() => setEdit(edit, false)}
+                      aria-label={deleteLabel(edit)}
+                      onClick={() => {
+                        const next = stale[i + 1] ?? stale[i - 1];
+                        focusLater(next ? deleteLabel(next) : HEADING_ID);
+                        setEdit(edit, false);
+                      }}
                       className="max-lg:h-11"
                     >
                       Delete
@@ -282,14 +320,18 @@ function Editor({
                 <Rows
                   rows={group.courses.map((item) =>
                     typeof item === "string" ? (
-                      row(place, item)
+                      row(place, item, sentence(group.title))
                     ) : (
                       <li
                         key={item.oneOf.join()}
                         className="-mx-5 border-line border-t px-5 pt-3 first:border-t-0"
                       >
                         <p className="pb-1 text-fg-muted">Take one of these</p>
-                        <ul>{item.oneOf.map((code) => row(place, code))}</ul>
+                        <ul>
+                          {item.oneOf.map((code) =>
+                            row(place, code, sentence(group.title)),
+                          )}
+                        </ul>
                       </li>
                     ),
                   )}
@@ -322,18 +364,17 @@ function Editor({
                   }
                   const place = placeKey(original, source, sourceRule);
                   const codes = rule.courses ?? [];
+                  const list = `${sentence(group.title)}, ${ruleTitle(rule)}`;
                   return (
                     // biome-ignore lint/suspicious/noArrayIndexKey: rules can share a title and never reorder
                     <div key={r}>
                       <h3 className="-mx-5 border-line border-b px-5 pb-2 font-semibold">
                         {ruleTitle(rule)}
                       </h3>
-                      <Rows rows={codes.map((code) => row(place, code))} />
-                      {adder(
-                        place,
-                        codes,
-                        `${sentence(group.title)}, ${ruleTitle(rule)}`,
-                      )}
+                      <Rows
+                        rows={codes.map((code) => row(place, code, list))}
+                      />
+                      {adder(place, codes, list)}
                     </div>
                   );
                 })}

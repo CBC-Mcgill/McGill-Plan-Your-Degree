@@ -1,10 +1,13 @@
 import { expect, test } from "vitest";
+import type { CourseSummary } from "../catalogue/types.ts";
 import type {
   ComplementaryGroup,
   Program,
   RequiredGroup,
 } from "../programs/types.ts";
 import { applyEdits, type ProgramEdit, placeKey } from "./edits.ts";
+import { programStanding } from "./progress.ts";
+import { buildSnapshot } from "./snapshot.ts";
 
 const required: RequiredGroup = {
   title: "Required Courses",
@@ -67,4 +70,30 @@ test("applyEdits swaps a required course, trims a one-of and adds to a list", ()
   expect(stale.map((edit) => edit.code)).toEqual(["COMP 250", "COMP 251"]);
   expect(applyEdits(program, edits.slice(0, 1)).program.credits).toBe(9);
   expect(applyEdits(program, []).program).toBe(program);
+});
+
+test("a list the student emptied no longer holds its group back", () => {
+  const twoLists: Program = {
+    ...program,
+    credits: 3,
+    groups: [{ ...complementary, rules: [listA, { ...listB, minCredits: 0 }] }],
+  };
+  const taken = buildSnapshot([
+    {
+      code: "NSCI 310",
+      term: null,
+      credits: 3,
+      grade: "A",
+      status: "completed",
+      source: "transcript",
+    },
+  ]);
+  const catalogue = new Map([
+    ["NSCI 310", { code: "NSCI 310", credits: 3 } as CourseSummary],
+  ]);
+  const { program: edited } = applyEdits(twoLists, [
+    { kind: "remove", code: "NSCI 300", ...at },
+  ]);
+  const standing = programStanding(edited, taken, catalogue, null, "counting");
+  expect(standing.groups[0]?.satisfied).toBe(true);
 });

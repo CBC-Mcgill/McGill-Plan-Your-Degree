@@ -185,6 +185,7 @@ A parser shape must recur in 5 or more programs, with no page or department spec
   The student starts from the 2026-2027 program and removes a course from any list, adds a course to a required group, or adds a course to a complementary list.
   A swap is a removal and an addition.
   Removing or adding a required course moves the group's credits and the program total by that course's credits, and complementary credit amounts never change.
+  A complementary list the student empties no longer needs credits of its own, so the group's other lists make up its credits.
   Edits are saved in the profile and its backups, keyed by program, group and rule, and the requirements label each edited group "Edited by you".
   An edit whose group, rule or course is gone from a later catalogue no longer applies, and the edit page lists it so the student can delete it.
   The student can undo any edit or reset the program to the catalogue version.

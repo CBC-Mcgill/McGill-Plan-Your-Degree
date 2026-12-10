@@ -13,6 +13,13 @@ test("a student swaps a required course for their older version and resets it", 
 
   const required = page.getByRole("region", { name: "Required courses" });
   await required.getByRole("button", { name: "Remove NSCI 300" }).click();
+  const undo = page.getByRole("button", { name: "Undo removing NSCI 300" });
+  await expect(undo).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(
+    required.getByRole("button", { name: "Remove NSCI 300" }),
+  ).toBeFocused();
+  await page.keyboard.press("Enter");
   await required
     .getByRole("button", { name: "Add a course to Required courses" })
     .click();
