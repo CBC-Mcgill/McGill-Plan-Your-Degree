@@ -939,6 +939,7 @@ function GroupBody({
         )
       : [];
   const planned = view.planned[index] ?? [];
+  const bucketKeys = groupKeys(open?.buckets ?? []);
   return (
     <>
       {note}
@@ -1005,8 +1006,7 @@ function GroupBody({
         </Block>
       )}
       {open?.buckets.map((bucket, i) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: lists such as "3 credits from" share a title and never reorder
-        <Fragment key={`${i}-${bucket.title}`}>
+        <Fragment key={bucketKeys[i]}>
           {/* Before the first stream's list, so lists every stream shares do not read as streams. */}
           {bucket.stream && !open.buckets[i - 1]?.stream && (
             <p className="text-fg-muted">{COPY.pickOne}</p>

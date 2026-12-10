@@ -60,7 +60,6 @@ function loadIndex() {
     });
 }
 
-/** A program with the student's edits to it. It is undefined while loading and null when the id is empty or unknown. */
 export function useProgram(
   programId: string | null,
 ): Program | null | undefined {
@@ -68,7 +67,6 @@ export function useProgram(
   return edited ? edited.program : edited;
 }
 
-/** The program with the student's edits, and the edits that no longer apply to it. */
 export function useEditedProgram(
   programId: string | null,
 ): EditedProgram | null | undefined {
@@ -80,7 +78,7 @@ export function useEditedProgram(
   );
 }
 
-/** A program with its requirements as the catalogue states them, fetched once per page load. It is undefined while loading and null when the id is empty or unknown. */
+/** A program with its requirements, fetched once per page load. It is undefined while loading and null when the id is empty or unknown. */
 export function useCatalogueProgram(
   programId: string | null,
 ): Program | null | undefined {

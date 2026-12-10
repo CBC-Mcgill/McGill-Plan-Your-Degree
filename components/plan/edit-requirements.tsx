@@ -39,7 +39,6 @@ import type { Program } from "@/lib/programs/types";
 
 const LIST_LIMIT = 12;
 
-/** The visible control named `label`, else the page heading, since each action removes its own row. */
 function focusControl(label: string) {
   const target = [
     ...document.querySelectorAll<HTMLElement>(
@@ -53,7 +52,6 @@ const deleteLabel = (edit: ProgramEdit) =>
   `Delete the ${edit.kind === "add" ? "addition" : "removal"} of ${edit.code}`;
 const bone = "rounded-md bg-tint motion-safe:animate-pulse";
 
-/** `/plan/edit`: the student changes the program's course lists to match the version they follow. */
 export function EditRequirements() {
   const snapshot = useSnapshot();
   const catalogue = useCatalogue();
@@ -120,7 +118,6 @@ function EditSkeleton() {
   );
 }
 
-/** The program `?program=` names, else the main one. Split out so the search params are read only in the browser, past the loading states the page prerenders. */
 function Chosen({
   choices,
   main,
@@ -177,7 +174,6 @@ function BackLink() {
   );
 }
 
-/** The profile's programs, each named for its place in the pair, such as Program and Minor. */
 function programChoices(
   main: Program | null | undefined,
   second: Program | null | undefined,
@@ -203,13 +199,11 @@ function Editor({
   program: Program;
   stale: readonly ProgramEdit[];
   catalogue: Catalogue;
-  /** Tabs for the profile's programs, when it has more than one. */
   switcher: ReactNode;
   panelId: string;
 }) {
   const edits = useProfileStore((state) => state.edits);
   const setEdit = useProfileStore((state) => state.setEdit);
-  // The control to focus once the edit renders.
   const focusNext = useRef<string | null>(null);
   useEffect(() => {
     if (focusNext.current === null) return;
@@ -243,7 +237,6 @@ function Editor({
     );
   };
 
-  /** A course of a list: Undo for one the student added, Remove for one the catalogue lists. */
   const row = (place: string, code: string, list: string) => {
     const mineToo = added(place, code);
     return (
@@ -313,7 +306,6 @@ function Editor({
       </p>
 
       {switcher && (
-        // The plan's phone tabs: full width, 44px tall, and two-word labels wrap inside.
         <div className="mt-6 max-md:[&_[role=tab]]:flex-auto max-md:[&_[role=tab]]:leading-tight max-md:[&_[role=tablist]]:w-full max-lg:[&_[role=tab]]:h-10 max-lg:[&_[role=tablist]]:h-11">
           {switcher}
         </div>
@@ -405,8 +397,7 @@ function Editor({
               typeof item === "string" ? [item] : item.oneOf,
             );
             return (
-              // biome-ignore lint/suspicious/noArrayIndexKey: groups can share a title and never reorder
-              <Card key={i} title={sentence(group.title)} meta={meta}>
+              <Card key={place} title={sentence(group.title)} meta={meta}>
                 <Rows
                   rows={group.courses.map((item) =>
                     typeof item === "string" ? (
@@ -437,27 +428,27 @@ function Editor({
             return null;
           }
           return (
-            // biome-ignore lint/suspicious/noArrayIndexKey: groups can share a title and never reorder
-            <Card key={i} title={sentence(group.title)} meta={meta}>
+            <Card
+              key={placeKey(original, source)}
+              title={sentence(group.title)}
+              meta={meta}
+            >
               <div className="flex flex-col gap-6">
                 {group.rules.map((rule, r) => {
                   const sourceRule = source.rules[r];
                   if (!sourceRule) return null;
-                  // A rule that counts by subject or level, or one only a person can check, has no list to edit.
+                  const place = placeKey(original, source, sourceRule);
                   if (!sourceRule.courses || sourceRule.unparsed) {
                     return (
-                      // biome-ignore lint/suspicious/noArrayIndexKey: rules can share a title and never reorder
-                      <p key={r} className="text-fg-muted">
+                      <p key={place} className="text-fg-muted">
                         {ruleTitle(rule)}
                       </p>
                     );
                   }
-                  const place = placeKey(original, source, sourceRule);
                   const codes = rule.courses ?? [];
                   const list = `${sentence(group.title)}, ${ruleTitle(rule)}`;
                   return (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: rules can share a title and never reorder
-                    <div key={r}>
+                    <div key={place}>
                       <h3 className="-mx-5 border-line border-b px-5 pb-2 font-semibold">
                         {ruleTitle(rule)}
                       </h3>
@@ -486,7 +477,6 @@ function Editor({
 
 const courseCount = (n: number) => `${n} ${n === 1 ? "course" : "courses"}`;
 
-/** The first rows of a list, and the rest behind Show more. */
 function Rows({ rows }: { rows: ReactNode[] }) {
   if (rows.length === 0) {
     return <p className="py-3 text-fg-muted">No courses</p>;
@@ -546,14 +536,12 @@ function CourseRow({
   );
 }
 
-/** "Add a course" under a list, which opens a catalogue search. A course already in the list cannot be picked again. */
 function AddToList({
   list,
   codes,
   catalogue,
   onPick,
 }: {
-  /** The list's name, so each button and search says where the course goes. */
   list: string;
   codes: readonly string[];
   catalogue: Catalogue;
@@ -621,7 +609,6 @@ function AddToList({
   );
 }
 
-/** Takes back every edit to the program once the student confirms. */
 function ResetEdits({ program }: { program: Program }) {
   const resetEdits = useProfileStore((state) => state.resetEdits);
   return (

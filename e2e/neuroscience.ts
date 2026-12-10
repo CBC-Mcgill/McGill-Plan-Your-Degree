@@ -1,6 +1,5 @@
 import type { Page } from "@playwright/test";
 
-/** A Neuroscience Major student in U2, with one required course done, and a minor when `minorId` names one. */
 export async function seedNeuroscience(
   page: Page,
   minorId: string | null = null,

@@ -95,9 +95,7 @@ export interface ProfileActions {
   ) => void;
   /** Replaces the courses listed under a rule from `checkKey`. An empty list drops the key. */
   setAssigned: (key: string, codes: string[]) => void;
-  /** Adds an edit to a program's requirements, or takes it back. */
   setEdit: (edit: ProgramEdit, on: boolean) => void;
-  /** Takes back every edit to the program, so it follows the catalogue again. */
   resetEdits: (programId: string) => void;
   /** A course sits in one term at most, so adding it again moves it. */
   addToPlan: (term: Term, code: string) => void;

@@ -1,14 +1,8 @@
 import type { Group, Program, RequiredItem, Rule } from "../programs/types.ts";
 import { checkKey } from "./progress.ts";
 
-/**
- * A change the student made to a program, for an older version of it or an advisor-approved substitution.
- * `credits` is the course's catalogue credits when the edit was made, so applying edits needs no catalogue.
- */
 export type ProgramEdit =
-  /** Drops the course from every required group and named list of the program. A rule that matches by subject or level still matches it. */
   | { kind: "remove"; program: string; code: string; credits: number }
-  /** Adds the course to the required group or the rule that `place` names, as `placeKey` builds it. */
   | {
       kind: "add";
       program: string;
@@ -17,7 +11,6 @@ export type ProgramEdit =
       credits: number;
     };
 
-/** Where an added course goes: a required group by its title and how many groups of that title come before it, or a complementary rule by `checkKey` and how many rules of its option and title come before it, since lists such as "3 credits from" recur in one group. */
 export function placeKey(program: Program, group: Group, rule?: Rule): string {
   if (group.kind === "complementary" && rule) {
     const twins = group.rules
@@ -39,11 +32,9 @@ export const sameEdit = (a: ProgramEdit, b: ProgramEdit) =>
 
 export interface EditedProgram {
   program: Program;
-  /** Edits whose course or place the program no longer has. */
   stale: ProgramEdit[];
 }
 
-/** Drops the course from a required group. Null when the group does not list it. A one-of item loses the option, and its credits go only with its last option. */
 function removeRequired(
   items: readonly RequiredItem[],
   code: string,
@@ -68,7 +59,6 @@ function removeRequired(
   return found ? { items: kept, lost } : null;
 }
 
-/** The program with the student's removals, then additions. A group an edit changed is marked `edited`, and a required course moves the group's credits and the program total. */
 export function applyEdits(
   program: Program,
   edits: readonly ProgramEdit[],
@@ -116,7 +106,6 @@ export function applyEdits(
   }
 
   for (const edit of additions) {
-    // Places are keyed on the catalogue's groups, which removals have copied.
     const at = program.groups.findIndex(
       (group) =>
         placeKey(program, group) === edit.place ||
@@ -156,7 +145,6 @@ export function applyEdits(
     };
   }
 
-  // A list the student emptied asks for nothing, and the group's credits come from its other lists.
   groups.forEach((group, i) => {
     if (group.kind !== "complementary" || !group.edited) return;
     groups[i] = {

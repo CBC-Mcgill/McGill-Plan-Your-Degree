@@ -11,7 +11,6 @@ export interface RequiredGroup {
   note?: string;
   /** Year 0 or Foundation courses that Quebec CEGEP students are credited for. */
   foundation?: true;
-  /** Set in the browser when the student's edits changed the group. Never in a data file. */
   edited?: true;
 }
 
@@ -69,7 +68,6 @@ export interface ComplementaryGroup {
   note?: string;
   /** Year 0 or Foundation courses that Quebec CEGEP students are credited for. */
   foundation?: true;
-  /** Set in the browser when the student's edits changed the group. Never in a data file. */
   edited?: true;
 }
 
