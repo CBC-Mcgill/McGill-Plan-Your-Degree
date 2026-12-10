@@ -1,3 +1,5 @@
+import type { ProgramEdit } from "../engine/edits.ts";
+
 export type Season = "Fall" | "Winter" | "Summer";
 
 /** Winter 2027 is year 2027. */
@@ -69,6 +71,8 @@ export interface Profile {
   checked: string[];
   /** Courses the student listed under a rule the crawler could not read, an adviser-approval rule or the replace group's rule, by `checkKey`, in the order added. Their status still comes from the records and the plan. */
   assigned: Record<string, string[]>;
+  /** Changes the student made to their programs' requirements, in the order made. */
+  edits: ProgramEdit[];
 }
 
 const SEASON_ORDER: Record<Season, number> = { Winter: 0, Summer: 1, Fall: 2 };

@@ -1,0 +1,70 @@
+import { expect, test } from "vitest";
+import type {
+  ComplementaryGroup,
+  Program,
+  RequiredGroup,
+} from "../programs/types.ts";
+import { applyEdits, type ProgramEdit, placeKey } from "./edits.ts";
+
+const required: RequiredGroup = {
+  title: "Required Courses",
+  kind: "required",
+  credits: 9,
+  courses: ["NSCI 200", "BIOL 200", { oneOf: ["PSYC 211", "NSCI 201"] }],
+};
+const listA = { title: "3 credits from", minCredits: 3, courses: ["NSCI 300"] };
+const listB = { title: "3 credits from", minCredits: 3, courses: ["NSCI 310"] };
+const complementary: ComplementaryGroup = {
+  title: "Complementary Courses",
+  kind: "complementary",
+  credits: 3,
+  rules: [listA, listB],
+};
+const program: Program = {
+  id: "neuro",
+  name: "Neuroscience",
+  degree: "B.Sc.",
+  faculty: "Science",
+  catalogueYear: "2026-2027",
+  source: "https://example.com",
+  credits: 12,
+  groups: [required, complementary],
+};
+const at = { program: "neuro", credits: 3 };
+
+test("applyEdits swaps a required course, trims a one-of and adds to a list", () => {
+  const edits: ProgramEdit[] = [
+    { kind: "remove", code: "NSCI 200", ...at },
+    { kind: "remove", code: "NSCI 201", ...at },
+    {
+      kind: "add",
+      code: "BIOL 306",
+      place: placeKey(program, required),
+      ...at,
+    },
+    {
+      kind: "add",
+      code: "NSCI 410",
+      place: placeKey(program, complementary, listB),
+      ...at,
+    },
+    { kind: "remove", code: "COMP 250", ...at },
+    { kind: "add", code: "COMP 251", place: "gone", ...at },
+    { kind: "add", code: "COMP 999", place: "x", ...at, program: "other" },
+  ];
+  const { program: edited, stale } = applyEdits(program, edits);
+  expect(edited.credits).toBe(12);
+  expect(edited.groups[0]).toMatchObject({
+    credits: 9,
+    courses: ["BIOL 200", "PSYC 211", "BIOL 306"],
+    edited: true,
+  });
+  expect(edited.groups[1]).toMatchObject({
+    credits: 3,
+    rules: [{ courses: ["NSCI 300"] }, { courses: ["NSCI 310", "NSCI 410"] }],
+    edited: true,
+  });
+  expect(stale.map((edit) => edit.code)).toEqual(["COMP 250", "COMP 251"]);
+  expect(applyEdits(program, edits.slice(0, 1)).program.credits).toBe(9);
+  expect(applyEdits(program, []).program).toBe(program);
+});

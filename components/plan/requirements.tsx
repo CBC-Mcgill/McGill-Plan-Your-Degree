@@ -399,7 +399,10 @@ export function Requirements({
       <p>
         The lists mark what you can take in{" "}
         <span className="font-semibold">{termLabel(term)}</span>, your next term
-        · Sections and times in <VsbLink />
+        · Sections and times in <VsbLink /> · Following an older version?{" "}
+        <Link href="/plan/edit" className="font-semibold">
+          {COPY.editRequirements}
+        </Link>
       </p>
 
       <div
@@ -776,7 +779,16 @@ function GroupPane({
   return (
     <Card
       title={sentence(group.title)}
-      meta={<GroupMeta group={group} />}
+      meta={
+        <>
+          {program.groups[index]?.edited && (
+            <Link href="/plan/edit" className="mr-4 font-semibold">
+              {COPY.editedByYou}
+            </Link>
+          )}
+          <GroupMeta group={group} />
+        </>
+      }
       className={BAND_WRAPS}
     >
       <div className="flex flex-col gap-6">
