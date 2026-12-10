@@ -11,6 +11,7 @@ export interface RequiredGroup {
   note?: string;
   /** Year 0 or Foundation courses that Quebec CEGEP students are credited for. */
   foundation?: true;
+  edited?: true;
 }
 
 /** Selects courses by subject and level. An empty match is any course, as in "42 credits of Free Electives". */
@@ -67,6 +68,7 @@ export interface ComplementaryGroup {
   note?: string;
   /** Year 0 or Foundation courses that Quebec CEGEP students are credited for. */
   foundation?: true;
+  edited?: true;
 }
 
 export type Group = RequiredGroup | ComplementaryGroup;

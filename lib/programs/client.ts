@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
+import { applyEdits, type EditedProgram } from "../engine/edits.ts";
 import { useProfileStore } from "../profile/store.ts";
 import type { Program, ProgramSummary } from "./types.ts";
 
@@ -59,8 +60,26 @@ function loadIndex() {
     });
 }
 
-/** A program with its requirements, fetched once per page load. It is undefined while loading and null when the id is empty or unknown. */
 export function useProgram(
+  programId: string | null,
+): Program | null | undefined {
+  const edited = useEditedProgram(programId);
+  return edited ? edited.program : edited;
+}
+
+export function useEditedProgram(
+  programId: string | null,
+): EditedProgram | null | undefined {
+  const program = useCatalogueProgram(programId);
+  const edits = useProfileStore((state) => state.edits);
+  return useMemo(
+    () => (program ? applyEdits(program, edits) : program),
+    [program, edits],
+  );
+}
+
+/** A program with its requirements, fetched once per page load. It is undefined while loading and null when the id is empty or unknown. */
+export function useCatalogueProgram(
   programId: string | null,
 ): Program | null | undefined {
   return useSyncExternalStore(

@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { seedNeuroscience } from "./neuroscience.ts";
 
 const record = (
   code: string,
@@ -189,4 +190,24 @@ test("on a phone the graduation at the end of the strip changes in place", async
   await picker.selectOption({ label: "Fall 2028" });
   await page.getByRole("button", { name: "Save" }).tap();
   await expect(page.getByText("Expected Fall 2028")).toBeVisible();
+});
+
+test("edit requirements fits a phone with an added course", async ({
+  page,
+}) => {
+  await seedNeuroscience(page);
+  await page.goto("/plan/edit");
+  const required = page.getByRole("region", { name: "Required courses" });
+  await required
+    .getByRole("button", { name: "Add a course to Required courses" })
+    .click();
+  await page
+    .getByRole("combobox", { name: "Add a course to Required courses" })
+    .fill("NSCI 410");
+  await page.keyboard.press("Enter");
+  await expect(required).toContainText("Added by you");
+  await expectTappable(
+    required.getByRole("button", { name: "Undo adding NSCI 410" }),
+  );
+  await expectNoSideScroll(page);
 });

@@ -1,4 +1,5 @@
 import { degreeCredits } from "../engine/credits.ts";
+import type { ProgramEdit } from "../engine/edits.ts";
 import { getProgram } from "../programs/index.ts";
 import {
   COURSE_STATUSES,
@@ -10,7 +11,7 @@ import {
   termKey,
 } from "./types.ts";
 
-export const PROFILE_VERSION = 7;
+export const PROFILE_VERSION = 8;
 
 const FORMAT = "plan-your-degree-profile";
 const MAX_FILE_CHARS = 1_000_000;
@@ -19,6 +20,7 @@ const MAX_PLAN_TERMS = 60;
 const MAX_TERM_COURSES = 30;
 const MAX_CHECKED = 1000;
 const MAX_LISTED = 60;
+const MAX_EDITS = 500;
 // Loose on purpose, since the catalogue has codes like FIGG MYR1 and HIST 298AA.
 const CODE = /^[A-Z0-9]{4} [A-Z0-9]{3,6}$/;
 const PART = /^[DJN]\d$/;
@@ -158,6 +160,27 @@ function assigned(value: unknown, path: string): Record<string, string[]> {
   );
 }
 
+function edit(value: unknown, path: string): ProgramEdit {
+  const o = object(value, path, [
+    "kind",
+    "program",
+    "place",
+    "code",
+    "credits",
+  ]);
+  const base = {
+    program: programId(o.program, `${path}.program`),
+    code: code(o.code, `${path}.code`),
+    credits: number(o.credits, `${path}.credits`, 0, 60),
+  };
+  if (o.kind === "remove") {
+    if (o.place !== undefined) bad(`${path}.place`, "is not a known field");
+    return { kind: "remove", ...base };
+  }
+  if (o.kind !== "add") bad(`${path}.kind`, 'must be "add" or "remove"');
+  return { kind: "add", ...base, place: text(o.place, `${path}.place`, 2000) };
+}
+
 function programId(value: unknown, path: string): string {
   const id = text(value, path, 100);
   if (!PROGRAM_ID.test(id))
@@ -181,6 +204,7 @@ function profile(value: unknown): Profile {
     "importedAt",
     "checked",
     "assigned",
+    "edits",
   ]);
   const minorId = nullable(o.minorId, (v) => programId(v, "profile.minorId"));
   const extraMinorId = nullable(o.extraMinorId, (v) =>
@@ -228,6 +252,9 @@ function profile(value: unknown): Profile {
       text(key, `profile.checked[${i}]`, 2000),
     ),
     assigned: assigned(o.assigned, "profile.assigned"),
+    edits: array(o.edits, "profile.edits", MAX_EDITS).map((e, i) =>
+      edit(e, `profile.edits[${i}]`),
+    ),
   };
 }
 
@@ -268,6 +295,9 @@ export function migrateProfile(data: unknown, version: number): unknown {
   if (version < 7 && typeof migrated === "object" && migrated !== null) {
     migrated = { extraMinorId: null, ...migrated };
   }
+  if (version < 8 && typeof migrated === "object" && migrated !== null) {
+    migrated = { edits: [], ...migrated };
+  }
   return migrated;
 }
 
@@ -288,6 +318,7 @@ export function profileOf(state: Profile): Profile {
     importedAt: state.importedAt,
     checked: state.checked,
     assigned: state.assigned,
+    edits: state.edits,
   };
 }
 

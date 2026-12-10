@@ -106,6 +106,11 @@ test("parseProfileFile rejects a malformed file and round-trips an export", () =
   store.getState().setChecked(rule, true);
   store.getState().setAssigned(rule, ["ECON 340", "ECON 468"]);
   store.getState().setAssigned(`${rule} 2`, []);
+  const swap = { program: "neuroscience-major-bsc", credits: 3 };
+  store.getState().setEdit({ kind: "remove", code: "NSCI 200", ...swap }, true);
+  store
+    .getState()
+    .setEdit({ kind: "add", code: "BIOL 306", place: "p", ...swap }, true);
   const exported = exportProfile(store.getState());
   expect(parseProfileFile(exported)).toEqual({
     ok: true,
@@ -114,6 +119,7 @@ test("parseProfileFile rejects a malformed file and round-trips an export", () =
   const { checked, assigned } = JSON.parse(exported).profile;
   expect(checked).toEqual([rule]);
   expect(assigned).toEqual({ [rule]: ["ECON 340", "ECON 468"] });
+  expect(JSON.parse(exported).profile.edits).toHaveLength(2);
 
   const file = JSON.parse(exported);
   file.profile.records[0].status = "graduated";

@@ -7,6 +7,7 @@ import {
   persist,
   type StateStorage,
 } from "zustand/middleware";
+import { type ProgramEdit, sameEdit } from "../engine/edits.ts";
 import { forgetRecentCourses } from "../recent-courses.ts";
 import type { Transcript, TranscriptCourse } from "../transcript/parse.ts";
 import { migrateProfile, PROFILE_VERSION } from "./file.ts";
@@ -94,6 +95,8 @@ export interface ProfileActions {
   ) => void;
   /** Replaces the courses listed under a rule from `checkKey`. An empty list drops the key. */
   setAssigned: (key: string, codes: string[]) => void;
+  setEdit: (edit: ProgramEdit, on: boolean) => void;
+  resetEdits: (programId: string) => void;
   /** A course sits in one term at most, so adding it again moves it. */
   addToPlan: (term: Term, code: string) => void;
   removeFromPlan: (term: Term, code: string) => void;
@@ -121,6 +124,7 @@ const initial: Profile = {
   importedAt: null,
   checked: [],
   assigned: {},
+  edits: [],
 };
 
 /** The record a transcript line becomes. */
@@ -267,6 +271,17 @@ export const useProfileStore = create<ProfileState>()(
             ...Object.entries(state.assigned).filter(([k]) => k !== key),
             ...(codes.length > 0 ? [[key, codes]] : []),
           ]),
+        })),
+      setEdit: (edit, on) =>
+        set((state) => ({
+          edits: [
+            ...state.edits.filter((e) => !sameEdit(e, edit)),
+            ...(on ? [edit] : []),
+          ],
+        })),
+      resetEdits: (programId) =>
+        set((state) => ({
+          edits: state.edits.filter((e) => e.program !== programId),
         })),
       addToPlan: (term, code) =>
         set((state) => ({ plan: put(state.plan, term, code) })),

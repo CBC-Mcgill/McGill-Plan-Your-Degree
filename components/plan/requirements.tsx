@@ -399,7 +399,10 @@ export function Requirements({
       <p>
         The lists mark what you can take in{" "}
         <span className="font-semibold">{termLabel(term)}</span>, your next term
-        · Sections and times in <VsbLink />
+        · Sections and times in <VsbLink /> · Following an older version?{" "}
+        <Link href="/plan/edit" className="font-semibold">
+          {COPY.editRequirements}
+        </Link>
       </p>
 
       <div
@@ -776,7 +779,16 @@ function GroupPane({
   return (
     <Card
       title={sentence(group.title)}
-      meta={<GroupMeta group={group} />}
+      meta={
+        <>
+          {program.groups[index]?.edited && (
+            <Link href="/plan/edit" className="mr-4 font-semibold">
+              {COPY.editedByYou}
+            </Link>
+          )}
+          <GroupMeta group={group} />
+        </>
+      }
       className={BAND_WRAPS}
     >
       <div className="flex flex-col gap-6">
@@ -927,6 +939,7 @@ function GroupBody({
         )
       : [];
   const planned = view.planned[index] ?? [];
+  const bucketKeys = groupKeys(open?.buckets ?? []);
   return (
     <>
       {note}
@@ -993,7 +1006,7 @@ function GroupBody({
         </Block>
       )}
       {open?.buckets.map((bucket, i) => (
-        <Fragment key={bucket.title}>
+        <Fragment key={bucketKeys[i]}>
           {/* Before the first stream's list, so lists every stream shares do not read as streams. */}
           {bucket.stream && !open.buckets[i - 1]?.stream && (
             <p className="text-fg-muted">{COPY.pickOne}</p>
@@ -2011,6 +2024,14 @@ function MinorPane({
                 {sentence(group.title)}
               </h3>
               <p className="ml-auto shrink-0 text-fg-muted tabular-nums max-md:ml-0">
+                {minor.groups[index]?.edited && (
+                  <Link
+                    href={`/plan/edit?program=${minor.id}`}
+                    className="mr-4 font-semibold"
+                  >
+                    {COPY.editedByYou}
+                  </Link>
+                )}
                 <GroupMeta
                   group={group}
                   split={withPlan?.groups[index]}
