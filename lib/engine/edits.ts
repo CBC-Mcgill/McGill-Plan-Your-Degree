@@ -136,6 +136,10 @@ export function applyEdits(
             (r) => placeKey(program, original, r) === edit.place,
           )
         : -1;
+    if (rule < 0) {
+      stale.push(edit);
+      continue;
+    }
     groups[at] = {
       ...group,
       rules: group.rules.map((r, i) =>

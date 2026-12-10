@@ -97,3 +97,19 @@ test("a list the student emptied no longer holds its group back", () => {
   const standing = programStanding(edited, taken, catalogue, null, "counting");
   expect(standing.groups[0]?.satisfied).toBe(true);
 });
+
+test("an addition whose group stopped being required no longer applies", () => {
+  const edit: ProgramEdit = {
+    kind: "add",
+    ...at,
+    place: placeKey(program, required),
+    code: "NSCI 410",
+  };
+  const regenerated: Program = {
+    ...program,
+    groups: [{ ...complementary, title: required.title }, complementary],
+  };
+  const { program: edited, stale } = applyEdits(regenerated, [edit]);
+  expect(stale).toEqual([edit]);
+  expect(edited.groups[0]?.edited).toBeUndefined();
+});
