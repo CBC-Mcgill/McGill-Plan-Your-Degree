@@ -2024,6 +2024,14 @@ function MinorPane({
                 {sentence(group.title)}
               </h3>
               <p className="ml-auto shrink-0 text-fg-muted tabular-nums max-md:ml-0">
+                {minor.groups[index]?.edited && (
+                  <Link
+                    href={`/plan/edit?program=${minor.id}`}
+                    className="mr-4 font-semibold"
+                  >
+                    {COPY.editedByYou}
+                  </Link>
+                )}
                 <GroupMeta
                   group={group}
                   split={withPlan?.groups[index]}

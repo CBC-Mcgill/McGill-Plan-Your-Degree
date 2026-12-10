@@ -183,6 +183,7 @@ A parser shape must recur in 5 or more programs, with no page or department spec
 - **P1-8 AI advisor chat preview** at `/advisor`, which says the advisor is coming soon and calls no AI.
 - **P1-9 Edit requirements** at `/plan/edit`, for a student who entered under an older version of a program or has an advisor-approved substitution.
   The student starts from the 2026-2027 program and removes a course from any list, adds a course to a required group, or adds a course to a complementary list.
+  A profile with a second program or an extra minor switches between its programs on the same page, and each keeps its own edits.
   A swap is a removal and an addition.
   Removing or adding a required course moves the group's credits and the program total by that course's credits, and complementary credit amounts never change.
   A complementary list the student empties no longer needs credits of its own, so the group's other lists make up its credits.

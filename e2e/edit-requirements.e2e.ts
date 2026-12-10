@@ -61,3 +61,25 @@ test("a student swaps a required course for their older version and resets it", 
     page.getByRole("region", { name: "Removed by you" }),
   ).toHaveCount(0);
 });
+
+test("a student edits their minor from the program tabs", async ({ page }) => {
+  await seedNeuroscience(page, "psychology-minor-bsc");
+  await page.goto("/plan/edit");
+  await page.getByRole("tab", { name: "Minor" }).click();
+  await expect(page).toHaveURL(/program=psychology-minor-bsc/);
+  await expect(page.getByRole("tabpanel")).toContainText("PSYC 211");
+  const list =
+    "Add a course to Complementary courses, 3 or 6 credits selected from the following";
+  await page.getByRole("button", { name: list }).click();
+  await page.getByRole("combobox", { name: list }).fill("NSCI 201");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("tabpanel")).toContainText("Added by you");
+
+  await page.getByRole("link", { name: "Done" }).click();
+  await page.getByRole("tab", { name: /Psychology minor/ }).click();
+  await page.getByRole("link", { name: "Edited by you" }).click();
+  await expect(page.getByRole("tab", { name: "Minor" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+});

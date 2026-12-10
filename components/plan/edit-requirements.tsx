@@ -2,6 +2,7 @@
 
 import { ChevronLeft, Plus } from "lucide-react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { AlertDialog } from "radix-ui";
 import {
   type ReactNode,
@@ -20,6 +21,7 @@ import { CourseSearch, type PickState } from "@/components/plan/add-course";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ShowMore } from "@/components/ui/disclosure";
+import { ViewTabs } from "@/components/ui/tabs";
 import { useCatalogue } from "@/lib/catalogue/client";
 import { indexCourses } from "@/lib/catalogue/search";
 import { courseSlug } from "@/lib/catalogue/slug";
@@ -32,6 +34,7 @@ import { sentence } from "@/lib/format";
 import { useProfileStore } from "@/lib/profile/store";
 import { useSnapshot } from "@/lib/profile/use-snapshot";
 import { useCatalogueProgram, useEditedProgram } from "@/lib/programs/client";
+import { pairOf } from "@/lib/programs/minor";
 import type { Program } from "@/lib/programs/types";
 
 const LIST_LIMIT = 12;
@@ -55,8 +58,11 @@ export function EditRequirements() {
   const snapshot = useSnapshot();
   const catalogue = useCatalogue();
   const programId = useProfileStore((state) => state.programId);
-  const original = useCatalogueProgram(programId);
-  const edited = useEditedProgram(programId);
+  const minorId = useProfileStore((state) => state.minorId);
+  const extraMinorId = useProfileStore((state) => state.extraMinorId);
+  const main = useCatalogueProgram(programId);
+  const second = useCatalogueProgram(minorId);
+  const extra = useCatalogueProgram(extraMinorId);
 
   if (snapshot === null) {
     return (
@@ -71,21 +77,13 @@ export function EditRequirements() {
   if (
     snapshot === undefined ||
     catalogue.status !== "ready" ||
-    original === undefined ||
-    edited === undefined
+    main === undefined ||
+    second === undefined ||
+    extra === undefined
   ) {
-    return (
-      <div role="status">
-        <span className="sr-only">Loading your program</span>
-        <div aria-hidden>
-          <div className={`${bone} h-11 w-72 max-md:max-w-full`} />
-          <div className={`${bone} mt-3 h-5 w-[520px] max-md:max-w-full`} />
-          <div className={`${bone} mt-8 h-80`} />
-        </div>
-      </div>
-    );
+    return <EditSkeleton />;
   }
-  if (!original || !edited) {
+  if (!main) {
     return (
       <>
         <BackLink />
@@ -101,11 +99,68 @@ export function EditRequirements() {
     );
   }
   return (
+    <Chosen
+      choices={programChoices(main, second, extra)}
+      main={main.id}
+      catalogue={catalogue.catalogue}
+    />
+  );
+}
+
+function EditSkeleton() {
+  return (
+    <div role="status">
+      <span className="sr-only">Loading your program</span>
+      <div aria-hidden>
+        <div className={`${bone} h-11 w-72 max-md:max-w-full`} />
+        <div className={`${bone} mt-3 h-5 w-[520px] max-md:max-w-full`} />
+        <div className={`${bone} mt-8 h-80`} />
+      </div>
+    </div>
+  );
+}
+
+/** The program `?program=` names, else the main one. Split out so the search params are read only in the browser, past the loading states the page prerenders. */
+function Chosen({
+  choices,
+  main,
+  catalogue,
+}: {
+  choices: { id: string; label: string }[];
+  main: string;
+  catalogue: Catalogue;
+}) {
+  const asked = useSearchParams().get("program");
+  const selected = choices.find((choice) => choice.id === asked)?.id ?? main;
+  const original = useCatalogueProgram(selected);
+  const edited = useEditedProgram(selected);
+  const panelId = useId();
+  if (!original || !edited) return <EditSkeleton />;
+  return (
     <Editor
+      key={original.id}
       original={original}
       program={edited.program}
       stale={edited.stale}
-      catalogue={catalogue.catalogue}
+      catalogue={catalogue}
+      switcher={
+        choices.length > 1 && (
+          <ViewTabs
+            label="Program"
+            tabs={choices}
+            value={original.id}
+            onChange={(id) =>
+              window.history.replaceState(
+                null,
+                "",
+                id === main ? window.location.pathname : `?program=${id}`,
+              )
+            }
+            panelId={panelId}
+          />
+        )
+      }
+      panelId={panelId}
     />
   );
 }
@@ -122,16 +177,35 @@ function BackLink() {
   );
 }
 
+/** The profile's programs, each named for its place in the pair, such as Program and Minor. */
+function programChoices(
+  main: Program | null | undefined,
+  second: Program | null | undefined,
+  extra: Program | null | undefined,
+): { id: string; label: string }[] {
+  const [first, other] = COPY.pair[pairOf(main ?? null, second ?? null)].nouns;
+  return [
+    main && { id: main.id, label: COPY.capital(first) },
+    second && { id: second.id, label: COPY.capital(other) },
+    extra && second && { id: extra.id, label: COPY.extraLabel(second) },
+  ].filter((choice) => !!choice);
+}
+
 function Editor({
   original,
   program,
   stale,
   catalogue,
+  switcher,
+  panelId,
 }: {
   original: Program;
   program: Program;
   stale: readonly ProgramEdit[];
   catalogue: Catalogue;
+  /** Tabs for the profile's programs, when it has more than one. */
+  switcher: ReactNode;
+  panelId: string;
 }) {
   const edits = useProfileStore((state) => state.edits);
   const setEdit = useProfileStore((state) => state.setEdit);
@@ -238,7 +312,23 @@ function Editor({
         advisor.
       </p>
 
-      <div className="mt-8 flex flex-col gap-6">
+      {switcher && (
+        // The plan's phone tabs: full width, 44px tall, and two-word labels wrap inside.
+        <div className="mt-6 max-md:[&_[role=tab]]:flex-auto max-md:[&_[role=tab]]:leading-tight max-md:[&_[role=tablist]]:w-full max-lg:[&_[role=tab]]:h-10 max-lg:[&_[role=tablist]]:h-11">
+          {switcher}
+        </div>
+      )}
+
+      <div
+        className={
+          switcher ? "mt-6 flex flex-col gap-6" : "mt-8 flex flex-col gap-6"
+        }
+        {...(switcher && {
+          role: "tabpanel",
+          id: panelId,
+          "aria-labelledby": `${panelId}-${original.id}`,
+        })}
+      >
         {removed.length > 0 && (
           <Card title="Removed by you" meta={courseCount(removed.length)}>
             <ul>

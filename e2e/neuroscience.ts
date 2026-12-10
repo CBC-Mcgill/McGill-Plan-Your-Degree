@@ -1,7 +1,10 @@
 import type { Page } from "@playwright/test";
 
-/** A Neuroscience Major student in U2, with one required course done. */
-export async function seedNeuroscience(page: Page) {
+/** A Neuroscience Major student in U2, with one required course done, and a minor when `minorId` names one. */
+export async function seedNeuroscience(
+  page: Page,
+  minorId: string | null = null,
+) {
   await page.addInitScript(
     ([key, state]) => {
       if (localStorage.getItem(key as string)) return;
@@ -24,6 +27,7 @@ export async function seedNeuroscience(page: Page) {
           },
         ],
         programId: "neuroscience-major-bsc",
+        minorId,
         startTerm: { season: "Fall", year: 2025 },
         graduationTerm: { season: "Winter", year: 2028 },
         plan: [],
