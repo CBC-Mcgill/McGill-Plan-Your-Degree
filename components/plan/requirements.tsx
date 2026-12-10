@@ -1005,7 +1005,8 @@ function GroupBody({
         </Block>
       )}
       {open?.buckets.map((bucket, i) => (
-        <Fragment key={bucket.title}>
+        // biome-ignore lint/suspicious/noArrayIndexKey: lists such as "3 credits from" share a title and never reorder
+        <Fragment key={`${i}-${bucket.title}`}>
           {/* Before the first stream's list, so lists every stream shares do not read as streams. */}
           {bucket.stream && !open.buckets[i - 1]?.stream && (
             <p className="text-fg-muted">{COPY.pickOne}</p>
