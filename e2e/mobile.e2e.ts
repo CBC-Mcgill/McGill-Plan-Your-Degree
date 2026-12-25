@@ -41,7 +41,9 @@ test("on a phone the header fits, search fills the screen and the menu reaches e
 test("on a phone one tap opens a tooltip and the next closes it", async ({
   page,
 }) => {
+  await page.route("https://mcgill.courses/**", (route) => route.abort());
   await page.goto("/courses/comp-251");
+  await expect(page.getByRole("link", { name: "See the site" })).toBeVisible();
   const info = page.getByRole("button", { name: /^About / }).first();
   await info.tap();
   await expect(page.getByRole("tooltip")).toBeVisible();
