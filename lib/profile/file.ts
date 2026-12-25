@@ -331,8 +331,7 @@ export function exportProfile(state: Profile): string {
 }
 
 export type ParseResult =
-  | { ok: true; profile: Profile }
-  | { ok: false; error: string };
+  { ok: true; profile: Profile } | { ok: false; error: string };
 
 /** The file is untrusted: every field is checked and anything unexpected is rejected. */
 export function parseProfileFile(fileText: string): ParseResult {

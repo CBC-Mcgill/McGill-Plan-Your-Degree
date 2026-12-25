@@ -2,8 +2,7 @@ import { logicalCode } from "../profile/types.ts";
 import type { Program } from "./types.ts";
 
 export type ValidationResult =
-  | { ok: true; program: Program }
-  | { ok: false; errors: string[] };
+  { ok: true; program: Program } | { ok: false; errors: string[] };
 
 type Obj = Record<string, unknown>;
 

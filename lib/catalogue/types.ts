@@ -1,8 +1,6 @@
 /** A course code leaf, or an AND/OR group of subtrees. */
 export type RequirementTree =
-  | string
-  | { and: RequirementTree[] }
-  | { or: RequirementTree[] };
+  string | { and: RequirementTree[] } | { or: RequirementTree[] };
 
 export interface Requirement {
   /** The catalogue text, always kept so the UI can show it. */
