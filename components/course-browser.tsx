@@ -82,8 +82,7 @@ interface Browse extends CatalogueBase, Student {
 }
 
 type BrowseData =
-  | { status: "loading" | "error" }
-  | ({ status: "ready" } & Browse);
+  { status: "loading" | "error" } | ({ status: "ready" } & Browse);
 
 /** The search index, the status map and the program courses, each rebuilt only when its own input changes. */
 function useBrowse(): BrowseData {

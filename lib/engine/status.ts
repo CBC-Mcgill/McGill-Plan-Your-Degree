@@ -8,12 +8,7 @@ import type { Season } from "../profile/types.ts";
 import type { Snapshot } from "./snapshot.ts";
 
 export type BrowseStatus =
-  | "completed"
-  | "covered"
-  | "in-progress"
-  | "planned"
-  | "available"
-  | "locked";
+  "completed" | "covered" | "in-progress" | "planned" | "available" | "locked";
 
 export interface CourseState {
   status: BrowseStatus;
