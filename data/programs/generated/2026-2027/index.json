@@ -2196,6 +2196,15 @@
     "unparsedRules": 1
   },
   {
+    "id": "biologics-manufacturing-gr-cert",
+    "name": "Biologics Manufacturing",
+    "degree": "Gr. Cert.",
+    "faculty": "Engineering",
+    "credits": 15,
+    "level": "graduate",
+    "unparsedRules": 0
+  },
+  {
     "id": "chemical-engineering-non-thesis-environmental-meng",
     "name": "Chemical Engineering (Non-Thesis): Environmental Engineering",
     "degree": "M.Eng.",
@@ -2500,15 +2509,6 @@
     "credits": 45,
     "level": "graduate",
     "unparsedRules": 4
-  },
-  {
-    "id": "biologics-manufacturing-gr-cert",
-    "name": "Biologics Manufacturing",
-    "degree": "Gr. Cert.",
-    "faculty": "Engineering",
-    "credits": 15,
-    "level": "graduate",
-    "unparsedRules": 0
   },
   {
     "id": "biomanufacturing-meng",
@@ -4875,6 +4875,14 @@
     "unparsedRules": 0
   },
   {
+    "id": "indigenous-studies-minor-concentration-basc",
+    "name": "Indigenous Studies Minor Concentration",
+    "degree": "B.A. & Sc.",
+    "faculty": "Arts",
+    "credits": 18,
+    "unparsedRules": 1
+  },
+  {
     "id": "canadian-studies-joint-honours-concentration-ba",
     "name": "Canadian Studies Joint Honours Component",
     "degree": "B.A. & Sc.",
@@ -5435,6 +5443,14 @@
     "unparsedRules": 3
   },
   {
+    "id": "indigenous-studies-minor-concentration-ba",
+    "name": "Indigenous Studies Minor Concentration",
+    "degree": "B.A.",
+    "faculty": "Arts",
+    "credits": 18,
+    "unparsedRules": 1
+  },
+  {
     "id": "canadian-studies-honours-ba",
     "name": "Canadian Studies Honours",
     "degree": "B.A.",
@@ -5465,14 +5481,6 @@
     "faculty": "Arts",
     "credits": 18,
     "unparsedRules": 0
-  },
-  {
-    "id": "indigenous-studies-minor-concentration-ba",
-    "name": "Indigenous Studies Minor Concentration",
-    "degree": "B.A.",
-    "faculty": "Arts",
-    "credits": 18,
-    "unparsedRules": 1
   },
   {
     "id": "quebec-studies-community-engaged-learning-minor-concentration-ba",
@@ -7447,7 +7455,7 @@
     "name": "Computer Science - Artificial Intelligence Major",
     "degree": "B.Sc.",
     "faculty": "Science",
-    "credits": 63,
+    "credits": 60,
     "unparsedRules": 0
   },
   {

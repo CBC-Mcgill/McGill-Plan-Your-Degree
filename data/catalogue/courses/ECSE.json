@@ -1143,14 +1143,8 @@
     ],
     "description": "Discrete-time signals and systems; Fourier and Z-transform analysis techniques, the discrete Fourier transform; elements of FIR and IIR filter design, filter structures; FFT techniques for high speed convolution; quantization effects.",
     "prerequisites": {
-      "text": "ECSE 206 or ECSE 304 or ECSE 306.",
-      "tree": {
-        "or": [
-          "ECSE 206",
-          "ECSE 304",
-          "ECSE 306"
-        ]
-      },
+      "text": "ECSE 206",
+      "tree": "ECSE 206",
       "unparsed": false
     },
     "corequisites": null,
@@ -1629,7 +1623,9 @@
     "credits": 3,
     "offeredBy": "Electrical & Computer Engr",
     "faculty": "Faculty of Engineering",
-    "terms": [],
+    "terms": [
+      "Winter 2027"
+    ],
     "description": "Design, development, and implementation of code integration processes, release pipelines, and deployment strategies.",
     "prerequisites": {
       "text": "ECSE 321 or COMP 303",

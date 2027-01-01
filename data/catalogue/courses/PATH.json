@@ -43,7 +43,8 @@
     "offeredBy": "Pathology",
     "faculty": "Faculty of Science",
     "terms": [
-      "Summer 2026"
+      "Summer 2026",
+      "Winter 2027"
     ],
     "description": "Independent research project with a final written report.",
     "prerequisites": {
@@ -73,11 +74,7 @@
       "Fall 2026"
     ],
     "description": "Mechanisms controlling the cellular life cycle in normal versus disease states such as cancer, infectious disease, cardiovascular, neurodegenerative, and immune disorders.",
-    "prerequisites": {
-      "text": "PATH 300",
-      "tree": "PATH 300",
-      "unparsed": false
-    },
+    "prerequisites": null,
     "corequisites": null,
     "restrictions": null,
     "notes": []
@@ -109,21 +106,6 @@
     "subject": "PATH",
     "number": "613",
     "title": "Research Topics in Pathology 1",
-    "credits": 3,
-    "offeredBy": "Pathology",
-    "faculty": "Graduate Studies",
-    "terms": [],
-    "description": "Review of research topics in pathology.",
-    "prerequisites": null,
-    "corequisites": null,
-    "restrictions": null,
-    "notes": []
-  },
-  {
-    "code": "PATH 614",
-    "subject": "PATH",
-    "number": "614",
-    "title": "Research Topics in Pathology 2",
     "credits": 3,
     "offeredBy": "Pathology",
     "faculty": "Graduate Studies",

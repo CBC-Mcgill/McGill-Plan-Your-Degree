@@ -270,18 +270,13 @@
     ],
     "description": "An overview of numerical methods for linear algebra applications and their analysis. Problem classes include linear systems, least squares problems and eigenvalue problems. An overview of advanced techniques for solving large-scale linear algebra problems, as they typically arise in applications.",
     "prerequisites": {
-      "text": "COMP 208, BIEN 203",
-      "tree": {
-        "and": [
-          "COMP 208",
-          "BIEN 203"
-        ]
-      },
-      "unparsed": false
+      "text": "BIEN 203 and Math 263",
+      "tree": "BIEN 203",
+      "unparsed": true
     },
     "corequisites": {
-      "text": "MATH 263",
-      "tree": "MATH 263",
+      "text": "MATH 264",
+      "tree": "MATH 264",
       "unparsed": false
     },
     "restrictions": null,
@@ -569,18 +564,13 @@
       "unparsed": false
     },
     "corequisites": {
-      "text": "MECH 220 and ((MECH 240 and MATH 266) or GEPR 121).",
+      "text": "MECH 220 and (MATH 266 or GEPR121)",
       "tree": {
         "and": [
           "MECH 220",
           {
             "or": [
-              {
-                "and": [
-                  "MECH 240",
-                  "MATH 266"
-                ]
-              },
+              "MATH 266",
               "GEPR 121"
             ]
           }
@@ -689,26 +679,14 @@
     ],
     "description": "Theory and practice of modern manufacturing processes: machining, forming, and casting. Producing parts using computer assisted tools from CAD to CNC machining followed by measurement of part quality. Hands-on machining of parts.",
     "prerequisites": {
-      "text": "MECH 289 or MECH 290 or MECH 292 or MECH 390. Pre-/corequisite: CIVE 207 or MIME 260.",
+      "text": "MECH 390 and CIVE 207.",
       "tree": {
         "and": [
-          {
-            "or": [
-              "MECH 289",
-              "MECH 290",
-              "MECH 292",
-              "MECH 390"
-            ]
-          },
-          {
-            "or": [
-              "CIVE 207",
-              "MIME 260"
-            ]
-          }
+          "MECH 390",
+          "CIVE 207"
         ]
       },
-      "unparsed": true
+      "unparsed": false
     },
     "corequisites": null,
     "restrictions": null,
@@ -993,8 +971,13 @@
     ],
     "description": "Fundamentals and applications of elasticity theory and thermoelasticity. Introduction to plasticity, viscoelasticity, fracture mechanics, fatigue, and creep, as well as concepts of composite materials. Introduction to material testing methods for characterizing mechanical behaviour. Applied stress analysis techniques with emphasis on the finite element method.",
     "prerequisites": {
-      "text": "CIVE 207",
-      "tree": "CIVE 207",
+      "text": "CIVE 207 and MIME 260",
+      "tree": {
+        "and": [
+          "CIVE 207",
+          "MIME 260"
+        ]
+      },
       "unparsed": false
     },
     "corequisites": null,
@@ -1155,14 +1138,8 @@
     "terms": [],
     "description": "Mechanical sources of energy: wind and hydro. Thermal sources of energy: nuclear, chemical, and solar. Vapor power cycles. Refrigeration and heat pumps. Energy storage. Energy Economics. Thermofluids engineering design project.",
     "prerequisites": {
-      "text": "MECH 241, MECH 331, MECH 346",
-      "tree": {
-        "and": [
-          "MECH 241",
-          "MECH 331",
-          "MECH 346"
-        ]
-      },
+      "text": "MECH 346",
+      "tree": "MECH 346",
       "unparsed": false
     },
     "corequisites": null,

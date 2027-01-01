@@ -406,6 +406,46 @@
     "notes": []
   },
   {
+    "code": "ACCT 606",
+    "subject": "ACCT",
+    "number": "606",
+    "title": "Foundations in Professional Accounting 1",
+    "credits": 6,
+    "offeredBy": "Management",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "Examines topics in financial reporting, assurance, nonfinancial reporting, ethical decision making, and organizational governance. Case scenarios with low to moderate complexity are used to demonstrate how to address and integrate issues.",
+    "prerequisites": null,
+    "corequisites": {
+      "text": "ACCT 607",
+      "tree": "ACCT 607",
+      "unparsed": false
+    },
+    "restrictions": null,
+    "notes": []
+  },
+  {
+    "code": "ACCT 607",
+    "subject": "ACCT",
+    "number": "607",
+    "title": "Foundations in Professional Accounting 2",
+    "credits": 6,
+    "offeredBy": "Management",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "Examines topics in managerial decision-making, information systems, strategy, finance, taxation and data analytics. Case scenarios with low to moderate complexity are used to demonstrate how to address and integrate issues.",
+    "prerequisites": null,
+    "corequisites": {
+      "text": "ACCT 606",
+      "tree": "ACCT 606",
+      "unparsed": false
+    },
+    "restrictions": null,
+    "notes": [
+      "This course is graded as Pass or Fail"
+    ]
+  },
+  {
     "code": "ACCT 618",
     "subject": "ACCT",
     "number": "618",
@@ -486,7 +526,9 @@
     "offeredBy": "Management",
     "faculty": "Graduate Studies",
     "terms": [
-      "Summer 2026"
+      "Summer 2026",
+      "Winter 2027",
+      "Summer 2027"
     ],
     "description": "Concepts of financial accounting to the non-accountant user of financial information. Fundamental knowledge of financial accounting, including financial statements, accounting “rules”, assets, liabilities and equity, the income statements as well as the financial statement analysis.",
     "prerequisites": null,
@@ -497,13 +539,16 @@
       {
         "code": "ACCT 645D1",
         "credits": 1,
-        "terms": []
+        "terms": [
+          "Winter 2027"
+        ]
       },
       {
         "code": "ACCT 645D2",
         "credits": 1,
         "terms": [
-          "Summer 2026"
+          "Summer 2026",
+          "Summer 2027"
         ]
       }
     ]
