@@ -376,7 +376,6 @@ function TermCard({ filled }: { filled: number }) {
                     <Check
                       key={code}
                       code={code}
-                      on
                       className={k > 1 ? "max-lg:hidden" : undefined}
                       delay={0.35 + 0.05 * j + 0.1 * k}
                     />

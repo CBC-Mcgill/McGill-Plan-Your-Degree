@@ -1,0 +1,443 @@
+{
+  "result": {
+    "ok": true,
+    "transcript": {
+      "degree": "Bachelor of Engineering",
+      "programs": [
+        "Computer Engineering"
+      ],
+      "minors": [],
+      "creditsRequired": 133,
+      "previousEducation": "Quebec CEGEP/IB",
+      "advancedStanding": 25,
+      "courses": [
+        {
+          "code": "COMP 202",
+          "title": null,
+          "term": {
+            "season": "Fall",
+            "year": 2024
+          },
+          "credits": null,
+          "grade": null,
+          "remarks": null,
+          "earnedCredits": 0,
+          "multiTerm": false,
+          "status": "exemption"
+        },
+        {
+          "code": "ECSE 250",
+          "title": "Fundls of Software Development",
+          "term": {
+            "season": "Fall",
+            "year": 2024
+          },
+          "credits": 3,
+          "grade": "A-",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "FACC 220",
+          "title": "Law for Architects & Engineers",
+          "term": {
+            "season": "Fall",
+            "year": 2024
+          },
+          "credits": 3,
+          "grade": "B+",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "MATH 240",
+          "title": "Discrete Structures",
+          "term": {
+            "season": "Fall",
+            "year": 2024
+          },
+          "credits": 3,
+          "grade": "A",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "MATH 262",
+          "title": "Intermediate Calculus",
+          "term": {
+            "season": "Fall",
+            "year": 2024
+          },
+          "credits": 3,
+          "grade": "B+",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "MATH 263",
+          "title": "ODEs for Engineers",
+          "term": {
+            "season": "Fall",
+            "year": 2024
+          },
+          "credits": 3,
+          "grade": "B",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "COMP 206",
+          "title": "Intro to Software Systems",
+          "term": {
+            "season": "Winter",
+            "year": 2025
+          },
+          "credits": 3,
+          "grade": "A",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 200",
+          "title": "Electric Circuits 1",
+          "term": {
+            "season": "Winter",
+            "year": 2025
+          },
+          "credits": 3,
+          "grade": "B",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 205",
+          "title": "Prob and Stats for Engineers",
+          "term": {
+            "season": "Winter",
+            "year": 2025
+          },
+          "credits": 3,
+          "grade": "B+",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 222",
+          "title": "Digital Logic",
+          "term": {
+            "season": "Winter",
+            "year": 2025
+          },
+          "credits": 3,
+          "grade": "A-",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 223",
+          "title": "Model-Based Programming",
+          "term": {
+            "season": "Winter",
+            "year": 2025
+          },
+          "credits": 3,
+          "grade": "A",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "FACC 100",
+          "title": "Intro to the Eng. Profession",
+          "term": {
+            "season": "Winter",
+            "year": 2025
+          },
+          "credits": 1,
+          "grade": "A-",
+          "remarks": null,
+          "earnedCredits": 1,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "COMP 251",
+          "title": "Algorithms and Data Structures",
+          "term": {
+            "season": "Fall",
+            "year": 2025
+          },
+          "credits": 3,
+          "grade": "B+",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 210",
+          "title": "Electric Circuits 2",
+          "term": {
+            "season": "Fall",
+            "year": 2025
+          },
+          "credits": 3,
+          "grade": "B",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 211",
+          "title": "Design Principles and Methods",
+          "term": {
+            "season": "Fall",
+            "year": 2025
+          },
+          "credits": 3,
+          "grade": "A",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 321",
+          "title": "Intro. to Software Engineering",
+          "term": {
+            "season": "Fall",
+            "year": 2025
+          },
+          "credits": 3,
+          "grade": "A-",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "FACC 300",
+          "title": "Engineering Economy",
+          "term": {
+            "season": "Fall",
+            "year": 2025
+          },
+          "credits": 3,
+          "grade": "B+",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 206",
+          "title": "Intro to Signals and Systems",
+          "term": {
+            "season": "Winter",
+            "year": 2026
+          },
+          "credits": 3,
+          "grade": "B",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 310",
+          "title": "Thermodynamics of Computing",
+          "term": {
+            "season": "Winter",
+            "year": 2026
+          },
+          "credits": 3,
+          "grade": "B+",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "FACC 250",
+          "title": "Resp. of the Prof. Engineer",
+          "term": {
+            "season": "Winter",
+            "year": 2026
+          },
+          "credits": 0,
+          "grade": "P",
+          "remarks": null,
+          "earnedCredits": 0,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "INTG 215",
+          "title": "EntrpshpEssntlsforN-MgmtStudts",
+          "term": {
+            "season": "Winter",
+            "year": 2026
+          },
+          "credits": 3,
+          "grade": "A",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "WCOM 206",
+          "title": "Communication in Engineering",
+          "term": {
+            "season": "Winter",
+            "year": 2026
+          },
+          "credits": 3,
+          "grade": "A-",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 324",
+          "title": "Computer Organization",
+          "term": {
+            "season": "Fall",
+            "year": 2026
+          },
+          "credits": 4,
+          "grade": "A-",
+          "remarks": null,
+          "earnedCredits": 4,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 331",
+          "title": "Electronics",
+          "term": {
+            "season": "Fall",
+            "year": 2026
+          },
+          "credits": 4,
+          "grade": "B",
+          "remarks": null,
+          "earnedCredits": 4,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 353",
+          "title": "Electromagnetic Fields&Waves",
+          "term": {
+            "season": "Fall",
+            "year": 2026
+          },
+          "credits": 3,
+          "grade": "B+",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "ECSE 429",
+          "title": "Software Validation",
+          "term": {
+            "season": "Fall",
+            "year": 2026
+          },
+          "credits": 3,
+          "grade": "A",
+          "remarks": null,
+          "earnedCredits": 3,
+          "multiTerm": false,
+          "status": "completed"
+        },
+        {
+          "code": "COMP 550",
+          "title": "Natural Language Processing",
+          "term": {
+            "season": "Winter",
+            "year": 2027
+          },
+          "credits": 3,
+          "grade": null,
+          "remarks": null,
+          "earnedCredits": null,
+          "multiTerm": false,
+          "status": "in-progress"
+        },
+        {
+          "code": "ECSE 425",
+          "title": "Computer Architecture",
+          "term": {
+            "season": "Winter",
+            "year": 2027
+          },
+          "credits": 3,
+          "grade": null,
+          "remarks": null,
+          "earnedCredits": null,
+          "multiTerm": false,
+          "status": "in-progress"
+        },
+        {
+          "code": "ECSE 427",
+          "title": "Operating Systems",
+          "term": {
+            "season": "Winter",
+            "year": 2027
+          },
+          "credits": 3,
+          "grade": null,
+          "remarks": null,
+          "earnedCredits": null,
+          "multiTerm": false,
+          "status": "in-progress"
+        },
+        {
+          "code": "ECSE 561",
+          "title": "Automated Prog Analy &Testing",
+          "term": {
+            "season": "Winter",
+            "year": 2027
+          },
+          "credits": 3,
+          "grade": null,
+          "remarks": null,
+          "earnedCredits": null,
+          "multiTerm": false,
+          "status": "in-progress"
+        }
+      ],
+      "unrecognized": []
+    }
+  },
+  "mustNotContain": [
+    "Bouchard, Noa",
+    "260900012",
+    "BOUN12130399"
+  ]
+}
