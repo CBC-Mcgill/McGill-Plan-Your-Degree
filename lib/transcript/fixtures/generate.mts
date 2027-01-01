@@ -637,6 +637,152 @@ const fixtures: Fixture[] = [
       },
     ],
   },
+  {
+    name: "landing-guide",
+    identity: { name: "Bouchard, Noa", id: "260900012", code: "BOUN12130399" },
+    previousEducation: "Quebec CEGEP/IB",
+    creditsRequired: "B Eng Computer - 133 credits",
+    terms: [
+      {
+        term: "Fall 2024",
+        degree: "Bachelor of Engineering",
+        load: "Year 1",
+        programs: ["Computer Engineering"],
+        credits: [
+          {
+            from: "Vanier College - 25 credits",
+            rows: [{ code: "COMP 202", value: "EXC", status: "exemption" }],
+          },
+        ],
+        rows: [
+          row(
+            "ECSE 250",
+            "Fundls of Software Development",
+            3,
+            "A-",
+            "completed",
+          ),
+          row(
+            "FACC 220",
+            "Law for Architects & Engineers",
+            3,
+            "B+",
+            "completed",
+          ),
+          row("MATH 240", "Discrete Structures", 3, "A", "completed"),
+          row("MATH 262", "Intermediate Calculus", 3, "B+", "completed"),
+          row("MATH 263", "ODEs for Engineers", 3, "B", "completed"),
+        ],
+      },
+      {
+        term: "Winter 2025",
+        degree: "Bachelor of Engineering",
+        load: "Year 1",
+        programs: ["Computer Engineering"],
+        rows: [
+          row("COMP 206", "Intro to Software Systems", 3, "A", "completed"),
+          row("ECSE 200", "Electric Circuits 1", 3, "B", "completed"),
+          row("ECSE 205", "Prob and Stats for Engineers", 3, "B+", "completed"),
+          row("ECSE 222", "Digital Logic", 3, "A-", "completed"),
+          row("ECSE 223", "Model-Based Programming", 3, "A", "completed"),
+          row("FACC 100", "Intro to the Eng. Profession", 1, "A-", "completed"),
+        ],
+      },
+      {
+        term: "Fall 2025",
+        degree: "Bachelor of Engineering",
+        load: "Year 2",
+        programs: ["Computer Engineering"],
+        rows: [
+          row(
+            "COMP 251",
+            "Algorithms and Data Structures",
+            3,
+            "B+",
+            "completed",
+          ),
+          row("ECSE 210", "Electric Circuits 2", 3, "B", "completed"),
+          row("ECSE 211", "Design Principles and Methods", 3, "A", "completed"),
+          row(
+            "ECSE 321",
+            "Intro. to Software Engineering",
+            3,
+            "A-",
+            "completed",
+          ),
+          row("FACC 300", "Engineering Economy", 3, "B+", "completed"),
+        ],
+      },
+      {
+        term: "Winter 2026",
+        degree: "Bachelor of Engineering",
+        load: "Year 2",
+        programs: ["Computer Engineering"],
+        rows: [
+          row("ECSE 206", "Intro to Signals and Systems", 3, "B", "completed"),
+          row("ECSE 310", "Thermodynamics of Computing", 3, "B+", "completed"),
+          row("FACC 250", "Resp. of the Prof. Engineer", 0, "P", "completed", {
+            average: "",
+          }),
+          row(
+            "INTG 215",
+            "EntrpshpEssntlsforN-MgmtStudts",
+            3,
+            "A",
+            "completed",
+          ),
+          row("WCOM 206", "Communication in Engineering", 3, "A-", "completed"),
+        ],
+      },
+      {
+        term: "Fall 2026",
+        degree: "Bachelor of Engineering",
+        load: "Year 3",
+        programs: ["Computer Engineering"],
+        rows: [
+          row("ECSE 324", "Computer Organization", 4, "A-", "completed"),
+          row("ECSE 331", "Electronics", 4, "B", "completed"),
+          row("ECSE 353", "Electromagnetic Fields&Waves", 3, "B+", "completed"),
+          row("ECSE 429", "Software Validation", 3, "A", "completed"),
+        ],
+      },
+      {
+        term: "Winter 2027",
+        degree: "Bachelor of Engineering",
+        load: "Year 3",
+        programs: ["Computer Engineering"],
+        rows: [
+          row(
+            "COMP 550",
+            "Natural Language Processing",
+            3,
+            undefined,
+            "in-progress",
+            { registration: "RW" },
+          ),
+          row(
+            "ECSE 425",
+            "Computer Architecture",
+            3,
+            undefined,
+            "in-progress",
+            { registration: "RW" },
+          ),
+          row("ECSE 427", "Operating Systems", 3, undefined, "in-progress", {
+            registration: "RW",
+          }),
+          row(
+            "ECSE 561",
+            "Automated Prog Analy &Testing",
+            3,
+            undefined,
+            "in-progress",
+            { registration: "RW" },
+          ),
+        ],
+      },
+    ],
+  },
 ];
 
 function longRecordTerms(): TermSpec[] {

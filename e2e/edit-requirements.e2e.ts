@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { seedNeuroscience } from "./neuroscience.ts";
 
+test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-10-09T12:00:00"));
+});
+
 test("a student swaps a required course for their older version and resets it", async ({
   page,
 }) => {
