@@ -54,7 +54,11 @@ test("on a phone the landing stacks, fits the screen and its calls work by tap",
     const step = main.getByRole("listitem").filter({ hasText: name });
     const screenshot = step.getByRole("img");
     await screenshot.scrollIntoViewIfNeeded();
-    await expect(screenshot).toHaveJSProperty("complete", true);
+    await expect
+      .poll(() =>
+        screenshot.evaluate((img: HTMLImageElement) => img.naturalWidth),
+      )
+      .toBeGreaterThan(0);
     const source = await screenshot.evaluate(
       (img: HTMLImageElement) => img.currentSrc,
     );

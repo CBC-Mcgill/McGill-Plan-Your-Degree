@@ -49,7 +49,11 @@ test("the landing guide shows each step with its real screenshot", async ({
     const step = guide.getByRole("listitem").filter({ hasText: name });
     const screenshot = step.getByRole("img");
     await screenshot.scrollIntoViewIfNeeded();
-    await expect(screenshot).toHaveJSProperty("complete", true);
+    await expect
+      .poll(() =>
+        screenshot.evaluate((img: HTMLImageElement) => img.naturalWidth),
+      )
+      .toBeGreaterThan(0);
     await expect(screenshot).toHaveAttribute("alt", /\w+ \w+/);
     const source = await screenshot.evaluate(
       (img: HTMLImageElement) => img.currentSrc,
