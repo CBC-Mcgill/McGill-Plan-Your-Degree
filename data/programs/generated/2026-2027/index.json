@@ -2637,15 +2637,6 @@
     "unparsedRules": 1
   },
   {
-    "id": "law-non-thesis-environment-llm",
-    "name": "Law (Non-Thesis): Environment",
-    "degree": "LL.M.",
-    "faculty": "Law",
-    "credits": 45,
-    "level": "graduate",
-    "unparsedRules": 0
-  },
-  {
     "id": "law-non-thesis-llm",
     "name": "Law (Non-Thesis)",
     "degree": "LL.M.",
@@ -2680,15 +2671,6 @@
     "credits": 45,
     "level": "graduate",
     "unparsedRules": 2
-  },
-  {
-    "id": "law-thesis-environment-llm",
-    "name": "Law (Thesis): Environment",
-    "degree": "LL.M.",
-    "faculty": "Law",
-    "credits": 45,
-    "level": "graduate",
-    "unparsedRules": 1
   },
   {
     "id": "law-thesis-llm",
@@ -2868,7 +2850,7 @@
     "faculty": "Management",
     "credits": 30,
     "level": "graduate",
-    "unparsedRules": 0
+    "unparsedRules": 1
   },
   {
     "id": "retailing-non-thesis-mm",
@@ -2886,7 +2868,7 @@
     "faculty": "Medicine and Health Sciences",
     "credits": 0,
     "level": "graduate",
-    "unparsedRules": 2
+    "unparsedRules": 3
   },
   {
     "id": "biochemistry-chemical-biology-phd",
@@ -2895,7 +2877,7 @@
     "faculty": "Medicine and Health Sciences",
     "credits": 0,
     "level": "graduate",
-    "unparsedRules": 3
+    "unparsedRules": 5
   },
   {
     "id": "biochemistry-phd",
@@ -2904,7 +2886,7 @@
     "faculty": "Medicine and Health Sciences",
     "credits": 0,
     "level": "graduate",
-    "unparsedRules": 3
+    "unparsedRules": 5
   },
   {
     "id": "biochemistry-thesis-bioinformatics-msc",
@@ -2922,7 +2904,7 @@
     "faculty": "Medicine and Health Sciences",
     "credits": 45,
     "level": "graduate",
-    "unparsedRules": 1
+    "unparsedRules": 2
   },
   {
     "id": "biochemistry-thesis-msc",
@@ -2931,7 +2913,7 @@
     "faculty": "Medicine and Health Sciences",
     "credits": 45,
     "level": "graduate",
-    "unparsedRules": 2
+    "unparsedRules": 4
   },
   {
     "id": "biomedical-science-translational-research-gr-cert",
@@ -4102,6 +4084,15 @@
     "credits": 61,
     "level": "graduate",
     "unparsedRules": 1
+  },
+  {
+    "id": "physical-therapy-professional-qualification-gr-dip",
+    "name": "Physical Therapy Professional Qualification",
+    "degree": "Gr. Dip.",
+    "faculty": "Medicine and Health Sciences",
+    "credits": 56,
+    "level": "graduate",
+    "unparsedRules": 0
   },
   {
     "id": "rehabilitation-non-thesis-msc",

@@ -356,11 +356,11 @@
     "terms": [],
     "description": "Experimental laboratory techniques. Analysis andoperation of measurement/sensing devices for strain, pressure, force, position, and temperature. Analysis and operation of actuators: stepper and servo motors, line aractuators. Communication protocols and sensor processing. Design and application controllers that incorporate sensing and actuation of mechanical devices",
     "prerequisites": {
-      "text": "ECSE 209 or GEPR 221.",
+      "text": "ECSE 209 and MECH 265",
       "tree": {
-        "or": [
+        "and": [
           "ECSE 209",
-          "GEPR 221"
+          "MECH 265"
         ]
       },
       "unparsed": false
@@ -632,13 +632,18 @@
     ],
     "description": "Basic concepts and overview. Steady and unsteady heat conduction. Fin Theory. Convective heat transfer: governing equations; dimensionless parameters; analogy between momentum and heat transfer. Design correlations for forced, natural, and mixed convection. Heat exchangers. Radiative heat transfer: black- and gray-body radiation; shape factors; enclosure theory. Thermal engineering design project.",
     "prerequisites": {
-      "text": "(MECH 240 and MECH 331 and MATH 271) or (BREE 301 and BREE 305 and BREE 319) or (MECH 332 and MATH 271)",
+      "text": "((MECH 331 or MECH 332) and(MATH 266 and MATH 271)) or (BREE 301 and BREE 305 and BREE 319)",
       "tree": {
         "or": [
           {
             "and": [
-              "MECH 240",
-              "MECH 331",
+              {
+                "or": [
+                  "MECH 331",
+                  "MECH 332"
+                ]
+              },
+              "MATH 266",
               "MATH 271"
             ]
           },
@@ -647,12 +652,6 @@
               "BREE 301",
               "BREE 305",
               "BREE 319"
-            ]
-          },
-          {
-            "and": [
-              "MECH 332",
-              "MATH 271"
             ]
           }
         ]

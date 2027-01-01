@@ -63,6 +63,63 @@
           "unparsed": true
         }
       ]
+    },
+    {
+      "title": "Thesis Courses",
+      "kind": "complementary",
+      "credits": 36,
+      "rules": [
+        {
+          "title": "Thesis Courses",
+          "courses": [
+            "BIOC 697",
+            "BIOC 698",
+            "BIOC 699"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Required Courses",
+      "kind": "required",
+      "credits": 3,
+      "courses": [
+        "BIOC 687",
+        "BIOC 688"
+      ]
+    },
+    {
+      "title": "Complementary Courses",
+      "kind": "complementary",
+      "credits": 6,
+      "rules": [
+        {
+          "title": "At least 3 credits must be chosen from the following",
+          "courses": [
+            "BIOC 570",
+            "BIOC 600",
+            "BIOC 603",
+            "BIOC 604",
+            "BIOC 605",
+            "EXMD 615",
+            "EXMD 635"
+          ],
+          "minCredits": 3
+        },
+        {
+          "title": "Complementary courses are chosen in consultation with the Research Director",
+          "match": {},
+          "adviser": true
+        },
+        {
+          "title": "0-3 credits, at the 500 level or higher in biomedical and allied sciences",
+          "unparsed": true
+        },
+        {
+          "title": "BIOC 450 and BIOC 454 are additional requirements for those who have not previously completed equivalent courses in their prior training",
+          "unparsed": true
+        }
+      ]
     }
   ],
   "level": "graduate",
