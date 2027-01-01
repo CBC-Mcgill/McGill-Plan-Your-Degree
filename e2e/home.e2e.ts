@@ -9,6 +9,14 @@ const expectNoHorizontalScroll = async (page: Page) => {
   expect(overflow).toBeLessThanOrEqual(0);
 };
 
+const GUIDE = [
+  "Upload your transcript",
+  "Check what was read, then save",
+  "See which courses you can take",
+  "Open a course page",
+  "View your plan, term by term to graduation",
+];
+
 test("landing renders its primary action", async ({ page }) => {
   await page.goto("/");
   const main = page.getByRole("main");
@@ -27,6 +35,28 @@ test("landing renders its primary action", async ({ page }) => {
     .getByRole("button", { name: "Start without a transcript" })
     .click();
   await expect(page).toHaveURL(/\/profile#program$/);
+});
+
+test("the landing guide shows each step with its real screenshot", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const guide = page.getByRole("region", {
+    name: "Five steps from transcript to graduation",
+  });
+  await expect(guide.getByRole("heading", { level: 3 })).toHaveText(GUIDE);
+  for (const name of GUIDE) {
+    const step = guide.getByRole("listitem").filter({ hasText: name });
+    const screenshot = step.getByRole("img");
+    await screenshot.scrollIntoViewIfNeeded();
+    await expect(screenshot).toHaveJSProperty("complete", true);
+    await expect(screenshot).toHaveAttribute("alt", /\w+ \w+/);
+    const source = await screenshot.evaluate(
+      (img: HTMLImageElement) => img.currentSrc,
+    );
+    expect(source).toContain("-desktop.");
+    expect((await screenshot.boundingBox())?.width).toBeGreaterThan(700);
+  }
 });
 
 test("nav links reach their pages", async ({ page }) => {

@@ -9,10 +9,12 @@ const expectNoHorizontalScroll = async (page: Page) => {
   expect(overflow).toBeLessThanOrEqual(0);
 };
 
-const STORY = [
-  "Start from your transcript",
-  "See what you can take next",
-  "Plan every term to graduation",
+const GUIDE = [
+  "Upload your transcript",
+  "Check what was read, then save",
+  "See which courses you can take",
+  "Open a course page",
+  "View your plan, term by term to graduation",
 ];
 
 test("on a phone the landing stacks, fits the screen and its calls work by tap", async ({
@@ -47,9 +49,16 @@ test("on a phone the landing stacks, fits the screen and its calls work by tap",
     main.getByRole("link", { name: /Open source on GitHub/ }).first(),
   ).toBeVisible();
 
-  // The pinned story is gone on phones, so each heading is there once.
-  for (const name of STORY) {
-    await expect(main.getByRole("heading", { level: 2, name })).toBeVisible();
+  for (const name of GUIDE) {
+    await expect(main.getByRole("heading", { level: 3, name })).toBeVisible();
+    const step = main.getByRole("listitem").filter({ hasText: name });
+    const screenshot = step.getByRole("img");
+    await screenshot.scrollIntoViewIfNeeded();
+    await expect(screenshot).toHaveJSProperty("complete", true);
+    const source = await screenshot.evaluate(
+      (img: HTMLImageElement) => img.currentSrc,
+    );
+    expect(source).toContain("-phone.");
   }
   await expect(
     main.getByRole("heading", { name: "Start mapping your degree" }),
@@ -80,8 +89,8 @@ test("on a phone a returning student gets the landing without the calls to start
   await page.goto("/");
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
-  for (const name of STORY) {
-    await expect(main.getByRole("heading", { level: 2, name })).toBeVisible();
+  for (const name of GUIDE) {
+    await expect(main.getByRole("heading", { level: 3, name })).toBeVisible();
   }
   await expect(
     main.getByRole("link", { name: "Import your transcript" }),

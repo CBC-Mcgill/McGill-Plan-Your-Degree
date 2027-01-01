@@ -93,7 +93,7 @@ export function ImportScreen({
 
         <div>
           <h2>Get your PDF from Minerva</h2>
-          <ol className="mt-4 grid list-inside list-decimal gap-2">
+          <ol className="mt-4 grid list-inside list-decimal gap-2 text-pretty">
             <li>
               Log in to Minerva and open{" "}
               <strong className="font-semibold">Student Records</strong>.

@@ -181,12 +181,10 @@ export function useReduce() {
 /** A met prerequisite: a green check that draws in, then the course code. It animates in on mount, unless an `AnimatePresence initial={false}` above it blocks first animations. */
 export function Check({
   code,
-  on,
   delay = 0,
   className,
 }: {
   code: string;
-  on: boolean;
   delay?: number;
   className?: string;
 }) {
@@ -194,7 +192,7 @@ export function Check({
   return (
     <motion.span
       initial={{ opacity: 0, scale: 0.8 }}
-      animate={on ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
       transition={ease}
       className={cn(
         "inline-flex h-5 shrink-0 items-center gap-1 rounded-[5px] pr-1.5 pl-1 font-medium text-[12px] text-completed leading-none",
@@ -212,7 +210,7 @@ export function Check({
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
-          animate={{ pathLength: on ? 1 : 0 }}
+          animate={{ pathLength: 1 }}
           transition={{ ...ease, delay: delay + 0.12 }}
         />
       </svg>
@@ -225,13 +223,10 @@ export function Check({
 export function Sheet({
   className,
   lines,
-  lit,
 }: {
   className?: string;
   /** Course codes, one line each, grouped by term with a short heading line before each group. */
   lines: string[][];
-  /** Lights the course lines one by one, in step with the rows they turn into. Leave it out for a plain sheet. */
-  lit?: boolean;
 }) {
   const starts = lines.map((_, g) =>
     lines.slice(0, g).reduce((sum, group) => sum + group.length, 0),
@@ -264,31 +259,16 @@ export function Sheet({
             const i = (starts[g] ?? 0) + n;
             const hue = subjectHue(code.split(" ")[0] ?? code);
             return (
-              <div
-                key={code}
-                className="relative mt-1.5 flex items-center gap-1.5"
-              >
-                {lit !== undefined && (
-                  <motion.span
-                    aria-hidden
-                    className="absolute -inset-x-1.5 -inset-y-[3px] rounded-[3px] bg-planned/12"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: lit ? [0, 1, 0.35] : 0 }}
-                    transition={{
-                      delay: lit ? 0.1 + i * 0.09 : 0,
-                      duration: 0.6,
-                    }}
-                  />
-                )}
+              <div key={code} className="mt-1.5 flex items-center gap-1.5">
                 <span
-                  className="relative h-1.5 w-7 rounded-[2px]"
+                  className="h-1.5 w-7 rounded-[2px]"
                   style={{ background: `var(--subject-${hue})`, opacity: 0.7 }}
                 />
                 <span
-                  className="relative h-1.5 flex-1 rounded-[2px] bg-line"
+                  className="h-1.5 flex-1 rounded-[2px] bg-line"
                   style={{ maxWidth: `${62 + ((i * 23) % 34)}%` }}
                 />
-                <span className="relative ml-auto h-1.5 w-2.5 rounded-[2px] bg-fg/30" />
+                <span className="ml-auto h-1.5 w-2.5 rounded-[2px] bg-fg/30" />
               </div>
             );
           })}

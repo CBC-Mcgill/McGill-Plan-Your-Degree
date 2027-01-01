@@ -11,14 +11,14 @@ import { Button } from "@/components/ui/button";
 import { COPY } from "@/lib/copy";
 import { REPO_URL } from "@/lib/github";
 import { startProfile } from "@/lib/profile/started";
+import { Guide } from "./landing/guide";
 import { useReduce } from "./landing/parts";
-import { Story } from "./landing/story";
 import { PlanCards, PlannerWindow } from "./landing/window";
 
 /** The calls to action as glass on the paper, see `.glass` and `.glass-red` in globals.css. */
 const GLASS_BUTTON = "glass h-12 rounded-[10px] px-6 text-[15px] text-fg";
 
-/** The landing for first-time visitors: a centered headline over the planner in 3D that flattens as you scroll, a pinned scroll story, then one last call to action. */
+/** The landing for first-time visitors: a centered headline over the planner in 3D that flattens as you scroll, a guide in real screenshots, then one last call to action. */
 export function Landing({
   stars,
   started,
@@ -31,7 +31,7 @@ export function Landing({
   return (
     <div className="paper">
       <Hero reduce={reduce} stars={stars} started={started} />
-      <Story reduce={reduce} />
+      <Guide />
       {started !== true && (
         <FinalCall stars={stars} className={untilLoaded(started)} />
       )}
