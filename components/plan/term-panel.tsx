@@ -395,7 +395,7 @@ function Fill({
               >
                 {counts}
               </span>
-              <span className="w-14 shrink-0 whitespace-nowrap text-right text-fg-muted tabular-nums">
+              <span className="min-w-14 shrink-0 whitespace-nowrap text-right text-fg-muted tabular-nums xl:w-22">
                 <CreditsLabel course={course} />
               </span>
             </label>
