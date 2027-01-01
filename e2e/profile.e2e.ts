@@ -313,7 +313,11 @@ test("the expected graduation label defines the term on focus", async ({
     .getByRole("button", { name: "Start without a transcript" })
     .click();
 
-  await page.getByRole("button", { name: "About Expected graduation" }).focus();
+  await page.getByRole("combobox", { name: "Start term", exact: true }).focus();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("button", { name: "About Expected graduation" }),
+  ).toBeFocused();
   await expect(page.getByRole("tooltip")).toHaveText(
     "The last term you take courses. Finishing in April? Pick Winter, even if the ceremony is in May or June.",
   );
