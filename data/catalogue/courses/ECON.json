@@ -50,7 +50,8 @@
     "terms": [
       "Summer 2026",
       "Fall 2026",
-      "Winter 2027"
+      "Winter 2027",
+      "Summer 2027"
     ],
     "description": "A university-level introduction to demand and supply, consumer behaviour, production theory, market structures and income distribution theory.",
     "prerequisites": null,
@@ -76,7 +77,8 @@
     "terms": [
       "Summer 2026",
       "Fall 2026",
-      "Winter 2027"
+      "Winter 2027",
+      "Summer 2027"
     ],
     "description": "A university-level introduction to national income determination, money and banking, inflation, unemployment and economic policy.",
     "prerequisites": {
@@ -258,6 +260,30 @@
         ]
       }
     ]
+  },
+  {
+    "code": "ECON 241",
+    "subject": "ECON",
+    "number": "241",
+    "title": "Working with Data: Applied Economics",
+    "credits": 3,
+    "offeredBy": "Economics",
+    "faculty": "Faculty of Arts",
+    "terms": [],
+    "description": "Practical methods for working with real economic data. Topics include data management, descriptive statistics, comparisons of means, primary data collection and randomized experiments, and the evaluation of public policies.",
+    "prerequisites": {
+      "text": "ECON 227D1/D2 or ECON 226",
+      "tree": {
+        "or": [
+          "ECON 227",
+          "ECON 226"
+        ]
+      },
+      "unparsed": true
+    },
+    "corequisites": null,
+    "restrictions": null,
+    "notes": []
   },
   {
     "code": "ECON 250",
@@ -601,7 +627,8 @@
     "terms": [
       "Summer 2026",
       "Fall 2026",
-      "Winter 2027"
+      "Winter 2027",
+      "Summer 2027"
     ],
     "description": "Microeconomic theories of economic development and empirical evidence on population, labour, firms, poverty. Inequality and environment.",
     "prerequisites": {
@@ -1771,7 +1798,8 @@
     "terms": [
       "Summer 2026",
       "Fall 2026",
-      "Winter 2027"
+      "Winter 2027",
+      "Summer 2027"
     ],
     "description": "In this course students must undertake a research project under close supervision. They must also do such special reading and research as their advisers direct.",
     "prerequisites": null,

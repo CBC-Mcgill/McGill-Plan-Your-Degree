@@ -26,7 +26,7 @@
       "credits": 12,
       "rules": [
         {
-          "title": "Complementary Courses",
+          "title": "3 credits from the following list of methods courses",
           "courses": [
             "EXMD 510",
             "EXMD 521",
@@ -37,7 +37,9 @@
             "EXMD 609",
             "EXMD 610",
             "EXMD 616"
-          ]
+          ],
+          "minCredits": 3,
+          "maxCredits": 3
         },
         {
           "title": "9 credits from the following",

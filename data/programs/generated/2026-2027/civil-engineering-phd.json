@@ -34,7 +34,15 @@
       "rules": [
         {
           "title": "6-8 credits at the 500 or 600 level taken from the Department of Civil Engineering",
-          "unparsed": true
+          "minCredits": 6,
+          "maxCredits": 8,
+          "match": {
+            "minLevel": 500,
+            "maxLevel": 600,
+            "subjects": [
+              "CIVE"
+            ]
+          }
         }
       ]
     }

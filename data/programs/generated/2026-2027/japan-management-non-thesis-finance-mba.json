@@ -58,7 +58,34 @@
         },
         {
           "title": "The remaining 15 credits of courses are chosen from 500- and 600-level courses offered by the Faculty",
-          "unparsed": true
+          "minCredits": 15,
+          "maxCredits": 15,
+          "match": {
+            "minLevel": 500,
+            "maxLevel": 600,
+            "subjects": [
+              "ACCT",
+              "BUSA",
+              "FIGM",
+              "FINE",
+              "INDR",
+              "INSY",
+              "INTG",
+              "MGCR",
+              "MGMT",
+              "MGPO",
+              "MGSC",
+              "MGTR",
+              "MHEC",
+              "MPCO",
+              "MPHE",
+              "MPQM",
+              "MRKT",
+              "MSUS",
+              "ORGB",
+              "RETL"
+            ]
+          }
         }
       ]
     }

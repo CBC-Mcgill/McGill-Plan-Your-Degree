@@ -36,7 +36,7 @@
       "credits": 15,
       "rules": [
         {
-          "title": "Complementary Courses",
+          "title": "15 credits from",
           "courses": [
             "EDEA 555",
             "EDEA 655",
@@ -66,7 +66,9 @@
             "EDER 626",
             "EDER 643",
             "EDER 649"
-          ]
+          ],
+          "minCredits": 15,
+          "maxCredits": 15
         }
       ]
     },

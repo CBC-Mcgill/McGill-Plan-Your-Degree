@@ -160,15 +160,15 @@
     "code": "HGEN 610",
     "subject": "HGEN",
     "number": "610",
-    "title": "Genetic Counselling: Independent Studies",
-    "credits": 6,
+    "title": "Genetic Counselling: Independent Studies 1",
+    "credits": 3,
     "offeredBy": "Human Genetics",
     "faculty": "Graduate Studies",
     "terms": [
       "Fall 2026",
       "Winter 2027"
     ],
-    "description": "Students enrolled in the M.Sc. in Genetic Counselling will become involved in an Independent Studies Project with a staff member. Students will also be responsible for specific assigned readings.",
+    "description": "An independent studies project with a staff member, including specific assigned readings.",
     "prerequisites": null,
     "corequisites": null,
     "restrictions": null,
@@ -199,6 +199,30 @@
         "terms": []
       }
     ]
+  },
+  {
+    "code": "HGEN 611",
+    "subject": "HGEN",
+    "number": "611",
+    "title": "Genetic Counselling: Independent Studies 2",
+    "credits": 3,
+    "offeredBy": "Human Genetics",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "An independent studies project with a staff member, including specific assigned readings.",
+    "prerequisites": {
+      "text": "HGEN 610",
+      "tree": "HGEN 610",
+      "unparsed": false
+    },
+    "corequisites": null,
+    "restrictions": {
+      "text": "Not open to students who have taken HGEN 610D1/D2.",
+      "excludes": [
+        "HGEN 610"
+      ]
+    },
+    "notes": []
   },
   {
     "code": "HGEN 617",
@@ -265,19 +289,21 @@
     "code": "HGEN 630",
     "subject": "HGEN",
     "number": "630",
-    "title": "Advanced Field Work Rotations",
-    "credits": 12,
+    "title": "Advanced Field Work Rotations 1",
+    "credits": 6,
     "offeredBy": "Human Genetics",
     "faculty": "Graduate Studies",
     "terms": [
       "Fall 2026",
       "Winter 2027"
     ],
-    "description": "Students are required to spend a minimum of 600 hours in advanced clinical work. Students will rotate through the Division of Medical Genetics at the Montreal Children's Hospital, in some of its disease-oriented clinics and screening programs; at the Neurogenetics Unit of the Montreal Neurological Hospital; and the Medical Genetics Divisions at the adult hospitals (Montreal General Hospital, Royal Victoria Hospital and the Sir Mortimer B. Davis-Jewish General Hospital).",
+    "description": "Minimum of 300 hours in advanced clinical work.",
     "prerequisites": null,
     "corequisites": null,
     "restrictions": null,
-    "notes": [],
+    "notes": [
+      "Rotations are through: the Division of Medical Genetics at the Montreal Children's Hospital, in some of its disease-oriented clinics and screening programs; at the Neurogenetics Unit of the Montreal Neurological Hospital; and the Medical Genetics Divisions at the adult hospitals (Montreal General Hospital, Royal Victoria Hospital and the Sir Mortimer B. Davis-Jewish General Hospital)."
+    ],
     "parts": [
       {
         "code": "HGEN 630D1",
@@ -303,6 +329,32 @@
         "credits": 6,
         "terms": []
       }
+    ]
+  },
+  {
+    "code": "HGEN 631",
+    "subject": "HGEN",
+    "number": "631",
+    "title": "Advanced Field Work Rotations 2",
+    "credits": 6,
+    "offeredBy": "Human Genetics",
+    "faculty": "Graduate Studies",
+    "terms": [],
+    "description": "Minimum of 300 hours in advanced clinical work.",
+    "prerequisites": {
+      "text": "HGEN 630",
+      "tree": "HGEN 630",
+      "unparsed": false
+    },
+    "corequisites": null,
+    "restrictions": {
+      "text": "Not open to students who have taken HGEN 630D1/D2 or HGEN 630N1/N2.",
+      "excludes": [
+        "HGEN 630"
+      ]
+    },
+    "notes": [
+      "Rotations are through: the Division of Medical Genetics at the Montreal Children's Hospital, in some of its disease-oriented clinics and screening programs; at the Neurogenetics Unit of the Montreal Neurological Hospital; and the Medical Genetics Divisions at the adult hospitals (Montreal General Hospital, Royal Victoria Hospital and the Sir Mortimer B. Davis-Jewish General Hospital)."
     ]
   },
   {

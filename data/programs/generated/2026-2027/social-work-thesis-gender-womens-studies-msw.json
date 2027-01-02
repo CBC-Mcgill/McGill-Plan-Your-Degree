@@ -50,7 +50,15 @@
         },
         {
           "title": "6 credits of 500- or 600-level courses selected from the School of Social Work",
-          "unparsed": true
+          "minCredits": 6,
+          "maxCredits": 6,
+          "match": {
+            "minLevel": 500,
+            "maxLevel": 600,
+            "subjects": [
+              "SWRK"
+            ]
+          }
         },
         {
           "title": "OR 3 credits of 500- or 600-level WMST courses",

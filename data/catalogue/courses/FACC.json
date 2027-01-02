@@ -280,11 +280,13 @@
     ],
     "description": "A course designed to provide all Engineering students with further training regarding their responsibilities as future Professional Engineers. Particular focus will be placed on three professional characteristics that future engineers must demonstrate: i) professionalism, ii) ethical and equitable behaviour, and iii) consideration of the impact of engineering on society and the environment.",
     "prerequisites": {
-      "text": "FACC 100 or BREE 205",
+      "text": "FACC 100 or FACC 150 or BREE205 or GEPR 221",
       "tree": {
         "or": [
           "FACC 100",
-          "BREE 205"
+          "FACC 150",
+          "BREE 205",
+          "GEPR 221"
         ]
       },
       "unparsed": false
