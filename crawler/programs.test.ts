@@ -12,6 +12,7 @@ import {
   parseProgramPage,
   statementRules,
 } from "./parse-program.ts";
+import { facultySubjects } from "./subjects.ts";
 
 const BASE = "/en/undergraduate";
 const page = (name: string, path: string) =>
@@ -1696,4 +1697,87 @@ test("a permission to count or substitute a course is the group's note, not a ch
     rules: [{ courses: ["GEOG 501", "GEOG 502"], minCredits: 6 }],
   });
   expect(group?.kind === "complementary" && group.rules).toHaveLength(1);
+});
+
+const gradPage = (title: string, offeredBy: string, body: string) =>
+  parseProgramPage(
+    `<h1 class="page-title">${title}</h1><p>2026-2027 Graduate Catalogue</p>` +
+      `<div id="programoverviewtextcontainer">Offered by: ${offeredBy} Degree: Master</div>` +
+      `<div id="programrequirementstextcontainer">${body}</div>`,
+    "/en/graduate/management/test-program/",
+    {
+      subjectsOf: (name) => (name === "social work" ? ["SWRK"] : []),
+      facultySubjects: (faculty) =>
+        faculty === "Management" ? ["FINE", "ORGB"] : [],
+    },
+  )?.groups[0];
+
+test("reads a level offered by the faculty or a school as its subjects, but not on a joint program", () => {
+  const offered =
+    "<h2>Elective Courses (27 credits)</h2><p>27 credits of courses are chosen from 600-level courses offered by the Faculty.</p>";
+  const management = "Management (Desautels Faculty of Management)";
+  expect(
+    gradPage("Management M.B.A. (27 credits)", management, offered),
+  ).toMatchObject({
+    rules: [
+      {
+        title:
+          "27 credits of courses are chosen from 600-level courses offered by the Faculty",
+        minCredits: 27,
+        match: { subjects: ["FINE", "ORGB"], minLevel: 600, maxLevel: 600 },
+      },
+    ],
+  });
+  expect(
+    gradPage("Management Joint M.B.A. (27 credits)", management, offered),
+  ).toMatchObject({ rules: [{ unparsed: true }] });
+  const fewer = offered.replace(
+    "27 credits of",
+    "27 credits (or fewer if more credits are earned for the thesis) of",
+  );
+  expect(
+    gradPage("Management M.B.A. (27 credits)", management, fewer),
+  ).toMatchObject({ rules: [{ unparsed: true }] });
+  expect(
+    gradPage(
+      "Social Work M.S.W. (6 credits)",
+      "Social Work (Faculty of Arts)",
+      "<h2>Complementary Courses (6 credits)</h2><p>6 credits of 500- or 600-level courses selected from the School of Social Work.</p>",
+    ),
+  ).toMatchObject({
+    rules: [{ minCredits: 6, match: { subjects: ["SWRK"], minLevel: 500 } }],
+  });
+});
+
+test("drops an intro that repeats the group's credits and keeps one that says more", () => {
+  const rules = (intro: string) => {
+    const group = programOf(
+      "Test Minor (B.A.) (18 credits)",
+      `<h2>Complementary Courses (18 credits)</h2><p>${intro}</p><p>18 credits from:</p>${table("RUSS 210", "RUSS 215")}`,
+    ).groups[0];
+    return group?.kind === "complementary"
+      ? group.rules.filter((rule) => rule.unparsed)
+      : [];
+  };
+  expect(
+    rules("18 credits selected with the following specifications:"),
+  ).toEqual([]);
+  expect(
+    rules("18 credits selected from three Italian course lists as follows:"),
+  ).toEqual([]);
+  expect(
+    rules("18 credits taken in German with the following specifications:"),
+  ).toHaveLength(1);
+});
+
+test("a faculty owns the subjects it offers most courses of", () => {
+  const course = (subject: string, offeredBy: string) =>
+    ({ subject, offeredBy }) as Course;
+  const subjects = facultySubjects([
+    course("LAWG", "Law"),
+    course("EXTL", "Law"),
+    course("EXTL", "Management"),
+    course("FINE", "Management"),
+  ]);
+  expect(subjects("Law")).toEqual(["LAWG"]);
 });

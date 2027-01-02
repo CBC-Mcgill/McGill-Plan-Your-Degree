@@ -14,6 +14,7 @@ import { programPaths } from "./discover-programs.ts";
 import { fetchPage, NotFoundError } from "./fetch.ts";
 import { parseProgramPage } from "./parse-program.ts";
 import { disallowedPaths, isAllowed } from "./robots.ts";
+import { departmentSubjects, facultySubjects } from "./subjects.ts";
 
 const PROGRAMS_DIR = "data/programs";
 const GENERATED_DIR = join(PROGRAMS_DIR, "generated");
@@ -31,23 +32,6 @@ async function readCatalogue(): Promise<Course[]> {
       .map((file) => readJson<Course[]>(join(COURSES_DIR, file))),
   );
   return subjects.flat();
-}
-
-/** Maps "computer science" to ["COMP"] when one subject makes up nearly all of a department's courses, so "computer science courses" is safe to read as COMP. */
-function departmentSubjects(courses: Course[]): (name: string) => string[] {
-  const counts = new Map<string, Map<string, number>>();
-  for (const course of courses) {
-    const name = (course.offeredBy ?? "").toLowerCase();
-    const subjects = counts.get(name) ?? new Map<string, number>();
-    subjects.set(course.subject, (subjects.get(course.subject) ?? 0) + 1);
-    counts.set(name, subjects);
-  }
-  return (name) => {
-    const subjects = [...(counts.get(name) ?? [])];
-    const total = subjects.reduce((sum, [, n]) => sum + n, 0);
-    const top = subjects.sort((a, b) => b[1] - a[1])[0];
-    return top && top[1] / total >= 0.8 ? [top[0]] : [];
-  };
 }
 
 /** The index of the same catalogue year if it exists, else of the newest earlier year. */
@@ -81,14 +65,19 @@ async function main() {
   const paths = programPaths(await fetchPage(allowed("/sitemap.xml")));
   console.log(`Found ${paths.length} program pages`);
   const catalogue = await readCatalogue();
-  const subjectsOf = departmentSubjects(catalogue);
+  const lookups = {
+    subjectsOf: departmentSubjects(catalogue),
+    facultySubjects: facultySubjects(catalogue),
+  };
   const programs: Program[] = [];
   const skipped: string[] = [];
   for (const [i, path] of paths.entries()) {
     try {
-      const program = parseProgramPage(await fetchPage(allowed(path)), path, {
-        subjectsOf,
-      });
+      const program = parseProgramPage(
+        await fetchPage(allowed(path)),
+        path,
+        lookups,
+      );
       if (program) programs.push(program);
       else skipped.push(path);
     } catch (error) {
