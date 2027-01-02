@@ -2815,6 +2815,17 @@ const reach = (groups: readonly Group[]) =>
     0,
   );
 
+const LATER_ADMITS = /^Courses\s*[-–—]\s*(?:Fall|Winter|Summer) \d{4} Admits$/i;
+
+function removeLaterAdmits($: cheerio.CheerioAPI, container: Q) {
+  container.find("h2").each((_, el) => {
+    const heading = $(el);
+    if (!LATER_ADMITS.test(clean(heading.text()))) return;
+    heading.nextUntil("h2").remove();
+    heading.remove();
+  });
+}
+
 /** Reads one program page. Returns null for pages with no requirements, such as department indexes. */
 export function parseProgramPage(
   html: string,
@@ -2868,6 +2879,7 @@ export function parseProgramPage(
     graduate,
   };
 
+  removeLaterAdmits($, container);
   const groups: Group[] = [];
   const sections = readSections($, container);
   const continues = (a: Section | undefined, b: Section | undefined) =>

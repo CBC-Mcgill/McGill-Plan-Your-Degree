@@ -1770,6 +1770,22 @@ test("drops an intro that repeats the group's credits and keeps one that says mo
   ).toHaveLength(1);
 });
 
+test("skips the requirements a page keeps apart for later admits", () => {
+  const groups = programOf(
+    "Test Minor (B.A.) (18 credits)",
+    `<h2>Required Course (3 credits)</h2>${table("RUSS 210")}
+    <h2>Complementary Courses (15 credits)</h2><p>15 credits from:</p>${table("RUSS 215", "RUSS 218")}
+    <h2 class="toggle">Courses - Winter 2027 Admits</h2>
+    <h3>Required Courses (6 credits)</h3>
+    <h3>Language Courses (6 credits)</h3>${table("RUSS 310", "RUSS 311")}
+    <h3>Complementary Courses (12 credits)</h3><p>12 credits from:</p>${table("RUSS 315")}`,
+  ).groups;
+  expect(groups.map(({ title, credits }) => [title, credits])).toEqual([
+    ["Required Course", 3],
+    ["Complementary Courses", 15],
+  ]);
+});
+
 test("a faculty owns the subjects it offers most courses of", () => {
   const course = (subject: string, offeredBy: string) =>
     ({ subject, offeredBy }) as Course;
