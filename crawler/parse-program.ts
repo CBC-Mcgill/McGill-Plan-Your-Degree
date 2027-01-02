@@ -16,6 +16,7 @@ import { BASE_URL } from "./fetch.ts";
 export interface ParseOptions {
   /** Subject codes a department offers, looked up by its lowercase name such as "computer science". */
   subjectsOf?: (department: string) => string[];
+  facultySubjects?: (faculty: string) => string[];
 }
 
 type Q = ReturnType<cheerio.CheerioAPI>;
@@ -607,6 +608,16 @@ function bareTotal(text: string) {
         minCourses: m[3] === undefined ? undefined : Number(m[3]),
       }
     : null;
+}
+
+const GROUP_TOTAL = new RegExp(
+  String.raw`^(?:students (?:must |should )?(?:complete|select|take) )?${NUM}\s*credits?(?: of (?:the )?complementary courses)?(?: to be)?(?: selected| chosen)?(?: from (?:the )?(?:[A-Za-z]+ ){1,8}course lists)?,? (?:as follows|(?:with|from) the following specifications)\s*[:.]?$`,
+  "i",
+);
+
+function repeatsGroupTotal(text: string, credits: number | undefined) {
+  const total = GROUP_TOTAL.exec(text);
+  return total !== null && Number(total[1]) === credits;
 }
 
 const SUBJECT_LIST = String.raw`[A-Z]{3}[A-Z\d](?:(?:, | or | and |, or |, and )[A-Z]{3}[A-Z\d])*`;
@@ -1431,8 +1442,37 @@ export function statementRules(
 
 interface Context {
   subjectsOf: (department: string) => string[];
+  facultySubjects: string[];
   /** A graduate page, whose prose-only headings such as a doctorate's "Thesis" become checks. */
   graduate: boolean;
+}
+
+const FACULTY_OFFERINGS =
+  /\bcourses offered by the Faculty\b(?! of\b)|\bFaculty offerings\b(?:\s*\(including ([A-Z]{3}[A-Z\d]) offerings\))?/;
+const DEPARTMENT_OFFERINGS =
+  /\b(?:offered by|(?:selected |taken )?from) the (?:Department|School) of ([A-Z][a-z]+(?: (?:and )?[A-Z][a-z]+)*)/;
+
+function offeringRules(
+  text: string,
+  ctx: Context,
+  credits?: number,
+): Rule[] | null {
+  const inSubjects = (subjects: string[]) =>
+    subjects.length > 0 ? `${subjects.join(", ")} courses` : null;
+  const department = DEPARTMENT_OFFERINGS.exec(text)?.[1];
+  const faculty = FACULTY_OFFERINGS.exec(text);
+  const offered = department
+    ? inSubjects(ctx.subjectsOf(department.toLowerCase()))
+    : faculty && ctx.facultySubjects.length > 0
+      ? inSubjects(unique([...ctx.facultySubjects, faculty[1] ?? []].flat()))
+      : null;
+  if (!offered) return null;
+  const named = text
+    .replace(DEPARTMENT_OFFERINGS, `from ${offered}`)
+    .replace(FACULTY_OFFERINGS, offered);
+  const [rule, ...others] = readStatement(named, ctx.subjectsOf, credits) ?? [];
+  if (!rule || others.length > 0) return null;
+  return [{ ...rule, title: trimEnd(text) }];
 }
 
 const SET = `CODE(?:(?:,? or |, |,? and |/)CODE)+`;
@@ -1830,6 +1870,7 @@ function rulesOf(section: Section, ctx: Context): Rule[] {
     }
     if (
       bareTotal(text) ||
+      repeatsGroupTotal(text, scope?.min ?? section.min) ||
       NOISE.test(text) ||
       permits(text) ||
       (!constraint(text) && !approves(text))
@@ -1850,11 +1891,13 @@ function rulesOf(section: Section, ctx: Context): Rule[] {
       rules.push(...electives);
       continue;
     }
+    const credits = scope?.min ?? section.min;
     // The sentence parser reads English, so a French condition stays for a person to check.
     const read =
-      CONSTRAINT.test(text) || approves(text)
-        ? statementRules(text, ctx.subjectsOf, scope?.min ?? section.min)
-        : [unparsed(text)];
+      offeringRules(text, ctx, credits) ??
+      (CONSTRAINT.test(text) || approves(text)
+        ? statementRules(text, ctx.subjectsOf, credits)
+        : [unparsed(text)]);
     rules.push(
       ...read.map((rule) =>
         scope ? scoped(rule, scope) : rule.filter ? alone(rule, own) : rule,
@@ -2813,7 +2856,17 @@ export function parseProgramPage(
   const graduate = path.startsWith("/en/graduate/");
   // A doctorate gives no credit total.
   if (!year || !slug || (!credits && !graduate)) return null;
-  const ctx = { subjectsOf: options.subjectsOf ?? (() => []), graduate };
+  const offeredBy =
+    /Offered by:\s*(.*?)\s*(?:Degree:|Program credit weight:|$)/.exec(
+      overview,
+    )?.[1] ?? "";
+  const faculty = facultyOf(offeredBy, path);
+  const joint = /\bjoint\b/i.test(heading);
+  const ctx: Context = {
+    subjectsOf: options.subjectsOf ?? (() => []),
+    facultySubjects: joint ? [] : (options.facultySubjects?.(faculty) ?? []),
+    graduate,
+  };
 
   const groups: Group[] = [];
   const sections = readSections($, container);
@@ -2891,10 +2944,6 @@ export function parseProgramPage(
   const overlap = overlapOf(
     clean($("#programoverviewtextcontainer, #coursestextcontainer").text()),
   );
-  const offered =
-    /Offered by:\s*(.*?)\s*(?:Degree:|Program credit weight:|$)/.exec(
-      overview,
-    )?.[1] ?? "";
   return {
     id: slug,
     name,
@@ -2902,7 +2951,7 @@ export function parseProgramPage(
       degree ||
       /Degree:\s*([^;]*?)\s*(?:;|Program credit|$)/.exec(overview)?.[1] ||
       "",
-    faculty: facultyOf(offered, path),
+    faculty,
     catalogueYear: year,
     source: BASE_URL + path,
     credits,
