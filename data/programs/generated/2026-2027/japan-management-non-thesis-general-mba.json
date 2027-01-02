@@ -35,7 +35,34 @@
       "rules": [
         {
           "title": "24 credits of courses are chosen from 600-level courses offered by the Faculty",
-          "unparsed": true
+          "minCredits": 24,
+          "maxCredits": 24,
+          "match": {
+            "minLevel": 600,
+            "maxLevel": 600,
+            "subjects": [
+              "ACCT",
+              "BUSA",
+              "FIGM",
+              "FINE",
+              "INDR",
+              "INSY",
+              "INTG",
+              "MGCR",
+              "MGMT",
+              "MGPO",
+              "MGSC",
+              "MGTR",
+              "MHEC",
+              "MPCO",
+              "MPHE",
+              "MPQM",
+              "MRKT",
+              "MSUS",
+              "ORGB",
+              "RETL"
+            ]
+          }
         }
       ]
     }

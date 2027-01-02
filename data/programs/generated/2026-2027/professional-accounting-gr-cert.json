@@ -9,22 +9,20 @@
   "groups": [
     {
       "title": "Required Courses",
-      "kind": "required",
-      "credits": 24,
-      "courses": [
-        "ACCT 653",
-        "ACCT 654",
-        "ACCT 663",
-        "ACCT 664",
-        "ACCT 695",
-        "ACCT 699"
-      ]
-    },
-    {
-      "title": "Complementary Courses",
       "kind": "complementary",
-      "credits": 6,
+      "credits": 24,
       "rules": [
+        {
+          "title": "Required Courses",
+          "courses": [
+            "ACCT 653",
+            "ACCT 654",
+            "ACCT 663",
+            "ACCT 664",
+            "ACCT 695",
+            "ACCT 699"
+          ]
+        },
         {
           "title": "6 credits from the following",
           "courses": [
@@ -34,7 +32,23 @@
           ],
           "minCredits": 6,
           "maxCredits": 6
+        },
+        {
+          "title": "Complementary Courses (6 credits)",
+          "unparsed": true
         }
+      ]
+    },
+    {
+      "title": "Required Courses",
+      "kind": "required",
+      "credits": 24,
+      "courses": [
+        "ACCT 606",
+        "ACCT 607",
+        "ACCT 610",
+        "ACCT 612",
+        "ACCT 613"
       ]
     }
   ],

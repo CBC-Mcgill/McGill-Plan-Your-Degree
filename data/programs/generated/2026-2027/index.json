@@ -1365,7 +1365,7 @@
     "faculty": "Arts",
     "credits": 45,
     "level": "graduate",
-    "unparsedRules": 3
+    "unparsedRules": 2
   },
   {
     "id": "social-work-non-thesis-msw",
@@ -1392,7 +1392,7 @@
     "faculty": "Arts",
     "credits": 45,
     "level": "graduate",
-    "unparsedRules": 3
+    "unparsedRules": 2
   },
   {
     "id": "social-work-thesis-msw",
@@ -2265,7 +2265,7 @@
     "faculty": "Engineering",
     "credits": 0,
     "level": "graduate",
-    "unparsedRules": 2
+    "unparsedRules": 1
   },
   {
     "id": "civil-engineering-thesis-msc",
@@ -2637,15 +2637,6 @@
     "unparsedRules": 1
   },
   {
-    "id": "law-non-thesis-environment-llm",
-    "name": "Law (Non-Thesis): Environment",
-    "degree": "LL.M.",
-    "faculty": "Law",
-    "credits": 45,
-    "level": "graduate",
-    "unparsedRules": 0
-  },
-  {
     "id": "law-non-thesis-llm",
     "name": "Law (Non-Thesis)",
     "degree": "LL.M.",
@@ -2661,7 +2652,7 @@
     "faculty": "Law",
     "credits": 45,
     "level": "graduate",
-    "unparsedRules": 2
+    "unparsedRules": 1
   },
   {
     "id": "law-thesis-bioethics-llm",
@@ -2680,15 +2671,6 @@
     "credits": 45,
     "level": "graduate",
     "unparsedRules": 2
-  },
-  {
-    "id": "law-thesis-environment-llm",
-    "name": "Law (Thesis): Environment",
-    "degree": "LL.M.",
-    "faculty": "Law",
-    "credits": 45,
-    "level": "graduate",
-    "unparsedRules": 1
   },
   {
     "id": "law-thesis-llm",
@@ -2751,7 +2733,7 @@
     "faculty": "Management",
     "credits": 57,
     "level": "graduate",
-    "unparsedRules": 1
+    "unparsedRules": 0
   },
   {
     "id": "japan-management-non-thesis-general-mba",
@@ -2760,7 +2742,7 @@
     "faculty": "Management",
     "credits": 48,
     "level": "graduate",
-    "unparsedRules": 1
+    "unparsedRules": 0
   },
   {
     "id": "japan-management-non-thesis-global-strategy-leadership-mba",
@@ -2769,7 +2751,7 @@
     "faculty": "Management",
     "credits": 57,
     "level": "graduate",
-    "unparsedRules": 1
+    "unparsedRules": 0
   },
   {
     "id": "japan-management-non-thesis-marketing-mba",
@@ -2778,7 +2760,7 @@
     "faculty": "Management",
     "credits": 57,
     "level": "graduate",
-    "unparsedRules": 1
+    "unparsedRules": 0
   },
   {
     "id": "japan-management-non-thesis-technology-innovation-mba",
@@ -2787,7 +2769,7 @@
     "faculty": "Management",
     "credits": 57,
     "level": "graduate",
-    "unparsedRules": 1
+    "unparsedRules": 0
   },
   {
     "id": "joint-executive-mba-non-thesis-emba",
@@ -2814,7 +2796,7 @@
     "faculty": "Management",
     "credits": 48,
     "level": "graduate",
-    "unparsedRules": 1
+    "unparsedRules": 0
   },
   {
     "id": "management-non-thesis-mba",
@@ -2823,7 +2805,7 @@
     "faculty": "Management",
     "credits": 54,
     "level": "graduate",
-    "unparsedRules": 1
+    "unparsedRules": 0
   },
   {
     "id": "management-phd",
@@ -2868,7 +2850,7 @@
     "faculty": "Management",
     "credits": 30,
     "level": "graduate",
-    "unparsedRules": 0
+    "unparsedRules": 1
   },
   {
     "id": "retailing-non-thesis-mm",
@@ -2886,7 +2868,7 @@
     "faculty": "Medicine and Health Sciences",
     "credits": 0,
     "level": "graduate",
-    "unparsedRules": 2
+    "unparsedRules": 3
   },
   {
     "id": "biochemistry-chemical-biology-phd",
@@ -2895,7 +2877,7 @@
     "faculty": "Medicine and Health Sciences",
     "credits": 0,
     "level": "graduate",
-    "unparsedRules": 3
+    "unparsedRules": 5
   },
   {
     "id": "biochemistry-phd",
@@ -2904,7 +2886,7 @@
     "faculty": "Medicine and Health Sciences",
     "credits": 0,
     "level": "graduate",
-    "unparsedRules": 3
+    "unparsedRules": 5
   },
   {
     "id": "biochemistry-thesis-bioinformatics-msc",
@@ -2922,7 +2904,7 @@
     "faculty": "Medicine and Health Sciences",
     "credits": 45,
     "level": "graduate",
-    "unparsedRules": 1
+    "unparsedRules": 2
   },
   {
     "id": "biochemistry-thesis-msc",
@@ -2931,7 +2913,7 @@
     "faculty": "Medicine and Health Sciences",
     "credits": 45,
     "level": "graduate",
-    "unparsedRules": 2
+    "unparsedRules": 4
   },
   {
     "id": "biomedical-science-translational-research-gr-cert",
@@ -4104,6 +4086,15 @@
     "unparsedRules": 1
   },
   {
+    "id": "physical-therapy-professional-qualification-gr-dip",
+    "name": "Physical Therapy Professional Qualification",
+    "degree": "Gr. Dip.",
+    "faculty": "Medicine and Health Sciences",
+    "credits": 56,
+    "level": "graduate",
+    "unparsedRules": 0
+  },
+  {
     "id": "rehabilitation-non-thesis-msc",
     "name": "Rehabilitation Science (Non-Thesis)",
     "degree": "M.Sc.",
@@ -4392,7 +4383,7 @@
     "degree": "B.Eng.(Bioresource)",
     "faculty": "Agricultural and Environmental Sciences",
     "credits": 113,
-    "unparsedRules": 2
+    "unparsedRules": 1
   },
   {
     "id": "food-science-certificate",
@@ -5584,7 +5575,7 @@
     "degree": "B.A.",
     "faculty": "Arts",
     "credits": 60,
-    "unparsedRules": 10
+    "unparsedRules": 9
   },
   {
     "id": "world-islamic-middle-east-studies-joint-honours-component-ba",
@@ -5592,7 +5583,7 @@
     "degree": "B.A.",
     "faculty": "Arts",
     "credits": 36,
-    "unparsedRules": 10
+    "unparsedRules": 9
   },
   {
     "id": "world-islamic-middle-east-studies-major-concentration-ba",
@@ -5608,7 +5599,7 @@
     "degree": "B.A.",
     "faculty": "Arts",
     "credits": 18,
-    "unparsedRules": 6
+    "unparsedRules": 5
   },
   {
     "id": "jewish-studies-honours-ba",
@@ -5672,7 +5663,7 @@
     "degree": "B.A.",
     "faculty": "Arts",
     "credits": 36,
-    "unparsedRules": 4
+    "unparsedRules": 3
   },
   {
     "id": "german-studies-major-concentration-ba",
@@ -5744,7 +5735,7 @@
     "degree": "B.A.",
     "faculty": "Arts",
     "credits": 36,
-    "unparsedRules": 6
+    "unparsedRules": 5
   },
   {
     "id": "italian-studies-minor-concentration-ba",
@@ -5752,7 +5743,7 @@
     "degree": "B.A.",
     "faculty": "Arts",
     "credits": 18,
-    "unparsedRules": 3
+    "unparsedRules": 2
   },
   {
     "id": "latin-american-caribbean-studies-honours-ba",
@@ -5808,7 +5799,7 @@
     "degree": "B.A.",
     "faculty": "Arts",
     "credits": 18,
-    "unparsedRules": 1
+    "unparsedRules": 0
   },
   {
     "id": "russian-honours-ba",
@@ -5824,7 +5815,7 @@
     "degree": "B.A.",
     "faculty": "Arts",
     "credits": 36,
-    "unparsedRules": 1
+    "unparsedRules": 0
   },
   {
     "id": "russian-major-concentration-ba",
@@ -6064,7 +6055,7 @@
     "degree": "B.A.",
     "faculty": "Arts",
     "credits": 48,
-    "unparsedRules": 8
+    "unparsedRules": 7
   },
   {
     "id": "political-science-joint-honours-component-ba",
@@ -6248,7 +6239,7 @@
     "degree": "B.A.",
     "faculty": "Arts",
     "credits": 36,
-    "unparsedRules": 1
+    "unparsedRules": 0
   },
   {
     "id": "sociology-minor-concentration-ba",
@@ -7952,7 +7943,7 @@
     "degree": "B.Sc.",
     "faculty": "Science",
     "credits": 18,
-    "unparsedRules": 1
+    "unparsedRules": 0
   },
   {
     "id": "physiology-honours-bsc",

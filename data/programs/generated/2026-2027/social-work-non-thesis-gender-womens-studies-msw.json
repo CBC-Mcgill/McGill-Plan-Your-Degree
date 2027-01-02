@@ -43,7 +43,15 @@
         },
         {
           "title": "AND 15 credits of 500- or 600-level courses selected from the School of Social Work",
-          "unparsed": true
+          "minCredits": 15,
+          "maxCredits": 15,
+          "match": {
+            "minLevel": 500,
+            "maxLevel": 600,
+            "subjects": [
+              "SWRK"
+            ]
+          }
         }
       ]
     }

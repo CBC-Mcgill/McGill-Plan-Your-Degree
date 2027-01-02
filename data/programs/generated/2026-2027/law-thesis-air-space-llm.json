@@ -56,7 +56,30 @@
         },
         {
           "title": "6 credits at the 500 level or higher, chosen from among Faculty offerings (including ASPL offerings)",
-          "unparsed": true
+          "minCredits": 6,
+          "maxCredits": 6,
+          "match": {
+            "minLevel": 500,
+            "subjects": [
+              "BUS1",
+              "BUS2",
+              "CMPL",
+              "LAWG",
+              "LAWR",
+              "LEEL",
+              "PRAC",
+              "PROC",
+              "PRV1",
+              "PRV2",
+              "PRV3",
+              "PRV4",
+              "PRV5",
+              "PUB2",
+              "PUB3",
+              "WRIT",
+              "ASPL"
+            ]
+          }
         }
       ]
     }
